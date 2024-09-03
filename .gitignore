@@ -1,0 +1,69 @@
+# Build results
+bin/
+obj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+
+# Visual Studio folders
+.vs/
+.vscode/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Mono auto generated files
+mono_crash.*
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Folder config file
+Desktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Various Windows temporary files
+*.tmp
+*.bak
+*.swp
+*.sln.docstates
+
+# Exclude R# caches and other files
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.[Mm]etadata
+*.DotSettings.user
+
+# Exclude Node.js packages
+node_modules/
+
+# Include NuGet Packages folder if you have specific reasons to do so
+# !packages/
+
+# Uncomment if necessary; typically there should be a 'packages/' folder in source control
+packages/*
+
+# Exclude the files related to the NuGet Package Manager
+*.nupkg
+*.snupkg
+*.nuspec
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Exclude auto-generated AssemblyInfo files
+Properties/AssemblyInfo.cs
+Properties/AssemblyInfo.vb
+
+# StyleCop
+StyleCopCache.xml
+
+# Cake
+tools/**/*
