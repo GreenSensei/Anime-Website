@@ -1,0 +1,849 @@
+@charset "utf-8";
+@import url(https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap);
+
+body {
+    background: #201f31;
+    font-family: Poppins, Arial;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.5em;
+    font-weight: 300;
+    padding: 0;
+    margin: 0;
+    -webkit-text-size-adjust: none;
+}
+
+/* Carousel Container */
+.carousel-container {
+    width: calc(100% - 70px); /* Width minus 70px (35px on each side) */
+    margin: 0 35px; /* Space on both sides */
+    height: 600px; /* Fixed height */
+    position: relative;
+}
+
+/* Carousel Content */
+.carousel-content {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    position: relative; /* Relative positioning for absolute text positioning */
+}
+
+/* Carousel Text */
+.carousel-text {
+    width: 800px; /* Fixed width for text area */
+    padding: 20px;
+    color: #fff;
+    position: absolute; /* Absolute positioning */
+    bottom: 40px;
+    left: 0; /* Align to the left side */
+    z-index: 10;
+}
+
+/* Carousel Image Container */
+.carousel-image {
+    flex-grow: 1; /* Take remaining space */
+    height: 100%;
+    display: flex;
+    justify-content: flex-end; /* Align image to the right */
+    position: relative; /* For positioning gradient overlay */
+}
+
+    /* Gradient Overlay */
+    .carousel-image::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(0deg,#201f31 0,rgba(255, 2, 2, 0) 20%,#201f3100 100%);
+        z-index: 5;
+        pointer-events: none; /* Ensure it doesn't block interactions */
+    }
+
+    .carousel-image img {
+        max-width: 1200px; /* Fixed width */
+        height: 600px; /* 600px height */
+        object-fit: cover;
+        mask-image: linear-gradient(270deg, transparent 0, rgb(32, 31, 49) 30%, rgb(32, 31, 49) 70%, transparent);
+    }
+
+/* Carousel Controls */
+.custom-carousel-control {
+    position: absolute;
+    right: 0px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 18px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 6px;
+    display: inline-block;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 20;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+.desi-head-title {
+    font-size: 3em;
+    line-height: 1.3em;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.desi-description {
+    font-size: .95em;
+    line-height: 1.6;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.desi-sub-text {
+    font-size: 18px;
+    line-height: 1.3em;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: #00c4b5;
+}
+
+/* Position the "Next" button */
+.custom-carousel-control-next {
+    bottom: 47px;
+}
+
+/* Position the "Previous" button */
+.custom-carousel-control-prev {
+    bottom: 2px;
+}
+
+/* Hover Effects */
+.custom-carousel-control:hover {
+    background: #00c4b5;
+    color: #111;
+}
+
+#header .search-header {
+    background: #201f31;
+    height: 70px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 102;
+    padding: 0;
+    backdrop-filter: blur(10px);
+}
+
+/* Header Styling */
+#header {
+    background: linear-gradient(to top, rgba(32, 31, 49, 0), rgba(32, 31, 49, 1));
+    height: 70px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 102;
+    padding: 0;
+}
+
+    #header .container2 {
+        position: relative;
+        padding-left: 15px;
+    }
+
+    #header #logo img {
+        display: block;
+        height: 40px;
+        margin: 15px 25px;
+        float: left;
+    }
+
+    #header .btn {
+        margin-right: 39px;
+        width: 70px;
+        height: 40px;
+        font-weight: 600;
+        background: #00c4b5;
+        border: none;
+        color: #000;
+    }
+
+.btn-focus .btn-primary {
+    background: #00c4b5 !important;
+    color: #000 !important;
+    border-color: #00c4b5 !important;
+    box-shadow: none !important;
+}
+
+.container2 {
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+#login {
+    float: right;
+    padding: 15px 0;
+}
+
+.block_area .block_area-header .recommendation-heading {
+    font-size: 22px !important;
+    line-height: 1.3;
+    font-weight: 600;
+    padding: 0;
+    margin: 0;
+    color: #00c4b5;
+}
+
+.container3 {
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+    margin: 0 35px;
+    max-width: 1800px;
+    width: 100%;
+}
+
+.swiper-slide {
+    -webkit-transform-style: preserve-3d;
+    -moz-transform-style: preserve-3d;
+    -ms-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    -webkit-flex-shrink: 0;
+    -ms-flex: 0 0 auto;
+    flex-shrink: 0;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    flex: 0 0 calc(100% / 6.48); /* Each slide will be 1/6th of the container width */
+    margin-right: 20px; /* Optional space between slides */
+    box-sizing: border-box;
+}
+
+.swiper-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: -webkit-box;
+    display: -moz-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-transform-style: preserve-3d;
+    -moz-transform-style: preserve-3d;
+    -ms-transform-style: preserve-3d;
+    transform-style: preserve-3d;
+    -webkit-transition-property: -webkit-transform;
+    -moz-transition-property: -moz-transform;
+    -o-transition-property: -o-transform;
+    -ms-transition-property: -ms-transform;
+    transition-property: transform;
+    -webkit-box-sizing: content-box;
+    -moz-box-sizing: content-box;
+    box-sizing: content-box;
+    flex-wrap: nowrap;
+}
+
+.swiper-container {
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.recommendation-list {
+    padding-right: 60px;
+    padding-left: 0;
+    opacity: 1; /* Ensure the content is visible */
+    position: relative;
+    animation: trending-show .2s forwards;
+    animation-delay: 1s;
+    height: max-content;
+}
+
+    .recommendation-list .item {
+        width: 100%;
+        height: auto;
+        padding-bottom: 115%;
+        position: relative;
+        display: inline-block;
+        overflow: hidden
+    }
+
+        .recommendation-list .item .number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            overflow: hidden;
+            width: 40px;
+            text-align: center;
+            font-weight: 600;
+            cursor: default
+        }
+
+        .recommendation-list .item .film-poster {
+            display: inline-block;
+            background: rgba(255, 255, 255, .1);
+            position: absolute;
+            width: auto;
+            left: 40px;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            padding-bottom: 0;
+            height: auto;
+            margin-bottom: 0;
+        }
+
+    .film-poster .film-poster-img, .item-cover-img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+    }
+
+.recommendation-list .item .number span {
+    position: absolute;
+    bottom: 0;
+    font-size: 20px;
+    line-height: 1em;
+    text-align: center;
+    color: #00c4b5;
+    z-index: 15;
+    left: 0;
+    right: 0;
+}
+
+.recommendation-list .item .number .film-title {
+    width: 100px;
+    text-align: left;
+    height: 40px;
+    transform: rotate(-90deg);
+    position: absolute;
+    bottom: 90px;
+    width: 150px;
+    line-height: 40px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    left: -55px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.block_area .block_area-header {
+    margin-bottom: 1.5rem;
+    display: block;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#search {
+    width: 400px;
+    margin: 15px 0;
+    float: left;
+}
+
+.search-content {
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding-right: 40px;
+    height: 40px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding-left: 10px;
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #111;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+    .search-icon i {
+        line-height: 1;
+    }
+
+.recommendation-navi {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 40px
+}
+
+    .recommendation-navi > div {
+        position: absolute;
+        height: 48%;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255,255,255,.1);
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        outline: 0;
+        box-shadow: none
+    }
+
+        .recommendation-navi > div.navi-prev {
+            bottom: 0;
+            top: auto
+        }
+
+        .recommendation-navi > div:hover {
+            background: #00c4b5 !important;
+            color: #111
+        }
+
+        .recommendation-navi > div > i {
+            position: absolute;
+            font-size: 24px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%)
+        }
+
+#results {
+    font-size: 22px !important;
+    line-height: 1.3;
+    font-weight: 600;
+    padding: 0;
+    margin: 0;
+    color: #00c4b5;
+}
+
+    #results i {
+        font-style: italic;
+    }
+
+.block_area .block_area-header-tabs {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.block_area .block_area-header {
+    margin-bottom: 1.5rem;
+    display: block;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.block_area {
+    display: block;
+    margin-bottom: 3rem;
+}
+
+    .block_area .block_area-header-tabs {
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+    }
+
+.block_area-header .float-left, .block_area-header .float-right {
+    float: none !important;
+}
+
+#main-wrapper {
+    margin-top: 70px; /* Ensure it starts below the fixed header */
+    min-height: calc(100vh - 70px); /* Adjust height considering header */
+}
+
+.film_list-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    width: auto;
+    grid-template-columns: repeat(7, 1fr); /* 7 items per row */
+    grid-template-rows: repeat(7, auto); /* Max 7 rows */
+    gap: 10px; /* Space between the items */
+}
+
+.film_item {
+    position: relative;
+    text-align: left;
+    margin: .7rem .5rem;
+    overflow: hidden;
+    width: calc(13% - 1rem);
+}
+
+.film_item a {
+    display: block; /* Ensures the entire block is clickable */
+    position: relative;
+    text-decoration: none; /* Remove underline from link */
+    color: inherit; /* Inherit color from parent */
+}
+
+.film-poster {
+    width: 100%;
+    padding-bottom: 148%;
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, .1);
+    display: block;
+}
+
+.film_item a {
+    display: block;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+}
+
+.film-poster .film-poster-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.film-item ,.film-poster::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 20%; /* The height of the gradient */
+    background: linear-gradient(to top, rgba(32, 31, 49, 1), rgba(32, 31, 49, 0)); /* From black to transparent */
+}
+
+    .film_item.title{
+        z-index: 3;
+    }
+
+    .film-poster .tick {
+    position: absolute;
+    bottom: 10px;
+    z-index: 10;
+}
+
+    .film-poster .tick {
+    left: 10px;
+}
+
+.tick {
+    display: flex;
+    align-items: center;
+}
+
+.tick-item.tick-sub {
+    background: #b0e3af; /* Light green background */
+    color: #111; /* Dark text color */
+    padding: 1px 6px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    font-weight: 800;
+}
+
+    .tick-item.tick-sub i {
+        margin-right: 5px;
+    }
+
+
+@media (max-width: 1200px) {
+    .film_list-wrap {
+        grid-template-columns: repeat(4, 1fr); /* Show 4 items per row */
+    }
+}
+
+@media (max-width: 768px) {
+    .film_list-wrap {
+        grid-template-columns: repeat(2, 1fr); /* Show 2 items per row */
+    }
+}
+
+@media (max-width: 600px) {
+    #search {
+        width: 100%; /* Full width on smaller screens */
+    }
+}
+
+.film_list-wrap .film_item .film-detail .film-name {
+    font-size: 1em;
+    line-height: 1.3em;
+    margin: 0;
+    font-weight: 500;
+    margin-bottom: .5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.film_list .film_list-wrap .film_item .film-poster {
+    border-radius: 0;
+    padding-bottom: 140%;
+    margin-bottom: .5rem;
+}
+
+.film_item .film-poster .film-poster-ahref:after {
+    content: "";
+    position: absolute;
+    top: auto;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    height: 100%;
+    opacity: 0;
+    z-index: 1;
+    background-color: rgba(0, 0, 0, .3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.anime-page {
+    display: flex;
+    margin: 20px;
+}
+
+.anime-image {
+    flex: 0 0 300px; /* Fix width of the image container */
+    margin-right: 20px;
+    margin-top: 70px;
+}
+
+    .anime-image img {
+        width: 100%; /* Make the image responsive within its container */
+        height: auto;
+        display: block;
+    }
+
+.anime-details {
+    flex-grow: 1; /* Make the right section take the remaining space */
+}
+
+.anime-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px; /* Space between the title and comments section */
+}
+
+.comment-section {
+    margin-top: 20px;
+}
+
+    .comment-section h3 {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+.comments-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin-bottom: 20px; /* Space before the add-comment form */
+}
+
+    .comments-list li {
+        width: 100%;
+        margin: .5rem;
+        overflow: hidden;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, .1);
+        height: 80px;
+    }
+
+.add-comment textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.add-comment button {
+    padding: 10px 20px;
+    background-color: #201f31;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+    .add-comment button:hover {
+        background-color: #333;
+    }
+
+.show-comments {
+    background: rgba(255, 255, 255, .05);
+}
+
+.comments-wrap {
+    padding: 30px;
+}
+
+.sc-header {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.comment-input {
+    margin-bottom: 1.5rem;
+}
+
+    .comment-input .preform.preform-dark textarea.form-control.emo-on {
+        padding-right: 40px;
+    }
+
+    .comment-input .preform.preform-dark textarea.form-control {
+        resize: none;
+        box-shadow: none !important;
+        height: 72px;
+    }
+
+.preform.preform-dark .form-control {
+    background-color: #21202f;
+    color: #fff;
+    border: none;
+    border-radius: .3rem;
+    box-shadow: none !important;
+}
+
+.sc-header .sc-h-title {
+    line-height: 32px;
+    font-weight: 600;
+    font-size: 1em;
+    float: left;
+    margin-right: 1rem;
+}
+
+.sc-header .sc-h-sort {
+    float: right;
+}
+
+    .sc-header .sc-h-sort .btn {
+        padding: 0;
+        line-height: 32px;
+    }
+
+a:not([href]) {
+    color: inherit;
+    text-decoration: none;
+}
+
+.btn-sm {
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+.comment-input, .cw_list .cw_l-line {
+    position: relative;
+    margin: .5rem 0;
+    font-size: 13px;
+    display: inline-block;
+    width: 100%;
+}
+
+    .comment-input .ci-buttons {
+        margin-top: .5rem;
+    }
+
+        .comment-input .ci-buttons .ci-b-right {
+            float: right;
+        }
+
+            .comment-input .ci-buttons .ci-b-right .btn-secondary {
+                background: 0 0 !important;
+            }
+
+        .comment-input .ci-buttons .cb-li .btn {
+            font-size: 13px;
+            padding: .3rem .5rem;
+            line-height: 1.4;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+.btn-primary, .btn-tab.active {
+    background: #00c4b5 !important;
+    color: #000 !important;
+    border-color: #00c4b5 !important;
+    box-shadow: none !important;
+}
+
+.btn-sm {
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+.comment-input .ci-buttons .cb-li {
+    float: left;
+}
+
+.user-name {
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+}
+
+.cw_l-line .ihead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.ihead p {
+    font-weight: 400;
+    font-size: 17px;
+    margin-bottom: 0px;
+}
+
+.anime-description .text {
+    font-weight: 300;
+    line-height: 1.5em;
+    font-size: 13px;
+    margin-bottom: 2em;
+}
+
+.film-detail .film-name {
+    font-size: 1em;
+    line-height: 1.3em;
+    margin: 0;
+    font-weight: 500;
+    margin-bottom: .5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}

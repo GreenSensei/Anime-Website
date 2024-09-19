@@ -1,0 +1,509 @@
+﻿@page
+@model Kiroku.Pages.SearchModel
+@{
+    ViewData["Title"] = "Seach";
+}
+
+<div id="main-wrapper" class="layout-page">
+    <div class="container2">
+        <div id="main-content">
+            <section class="block_area block_area_category">
+                <div class="block_area-header block_area-header-tabs">
+                    <div class="float-left bah-heading mr-4">
+                        <div class="container mt-5">
+                            <div id="results">
+                                <!-- Search results will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="tab-content">
+                    <div class="block_area-content block_area-list film_list film_list-grid film_list-wfeature">
+                        <div class="film_list-wrap" id="searchResults">
+
+                            <!-- Placeholder items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <!-- Make film poster clickable -->
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Repeat for other items -->
+                            <div class="film_item">
+                                <a href="#" class="film-link">
+                                    <div class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                        <div class="tick">
+                                            <div class="tick-item tick-sub">
+                                                <i class="fas fa-play mr-1"></i>
+                                                26
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <div class="film-detail">
+                                    <h3 class="film-name">
+                                        <a href="#" title="One Piece" class="dynamic-name" data-jname="One Piece">One Piece</a>
+                                    </h3>
+                                    <div class="fd-infor">
+                                        <span class="fdi-item">TV</span>
+                                        <span class="dot"></span>
+                                        <span class="fdi-item fdi-duration">23m</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Add more as needed, following the same structure -->
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

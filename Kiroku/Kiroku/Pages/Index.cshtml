@@ -1,0 +1,226 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Kiroku Anime Community";
+}
+
+<div class="carousel-container">
+    <div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="carousel-content">
+                    <div class="carousel-text">
+                        <div class="desi-sub-text">#1 Spotlight</div>
+                        <div class="desi-head-title">Demon Slayer: Kimetsu no Yaiba Hashira Training Arc</div>
+                        <div class="desi-description">Adaptation of the Hashira Training Arc. The Hashira, the Demon Slayer Corps' highest ranking swordsmen and members. The Hashira Training has begun in order to face the forthcoming battle against Muzan Kibutsuji. Each with their own thoughts and hopes held in their hearts, a new story for Tanjiro and the Hashira begins.</div>
+                    </div>
+                    <div class="carousel-image">
+                        <img src="img/kimetsu-no-yaiba-slide.jpg" class="d-block w-100" alt="First slide">
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-content">
+                    <div class="carousel-text">
+                        <div class="desi-sub-text">#2 Spotlight</div>
+                        <div class="desi-head-title">Bleach</div>
+                        <div class="desi-description">Ichigo Kurosaki is an ordinary high schooler—until his family is attacked by a Hollow, a corrupt spirit that seeks to devour human souls. It is then that he meets a Soul Reaper named Rukia Kuchiki, who gets injured while protecting Ichigo's family from the assailant. To save his family, Ichigo accepts Rukia's offer of taking her powers and becomes a Soul Reaper as a result. However, as Rukia is unable to regain her powers, Ichigo is given the daunting task of hunting down the Hollows that plague their town. However, he is not alone in his fight, as he is later joined by his friends—classmates Orihime Inoue, Yasutora Sado, and Uryuu Ishida—who each have their own unique abilities. As Ichigo and his comrades get used to their new duties and support each other on and off the battlefield, the young Soul Reaper soon learns that the Hollows are not the only real threat to the human world.</div>
+                    </div>
+                    <div class="carousel-image">
+                        <img src="img/bleach-slide.jpg" class="d-block w-100" alt="Second slide">
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-content">
+                    <div class="carousel-text">
+                        <div class="desi-sub-text">#3 Spotlight</div>
+                        <div class="desi-head-title">Wind Breaker</div>
+                        <div class="desi-description">From an early age, Haruka Sakura was made an outcast due to his unconventional appearance and lack of social skills. However, the rough treatment turned him into a proficient fighter, which is now the only thing he prides himself on. Starting at Furin High School, where it is rumored that strength is valued over academics, Sakura has only one goal—taking the top spot. Involved in a street brawl the day before his enrollment, Sakura happens to meet a group of his future schoolmates. Instead of the usual rejection, they fight alongside him, demonstrating that what the school actually cares about is protecting the town of Makochi from any harm—hence why the students call themselves "Bofurin." Surprised by the support and appreciation of the townspeople, Sakura has a hard time accepting their goodwill. Though unfamiliar with kindness being shown to him, Sakura must learn to push past his discomfort when Bofurin is pitted against formidable enemies. After experiencing the feeling of acceptance, he finds himself fighting for the sake of others for the first time.</div>
+                    </div>
+                    <div class="carousel-image">
+                        <img src="img/wind-breaker-slide.jpg" class="d-block w-100" alt="Third slide">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="custom-carousel-control custom-carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+            <i class="fas fa-angle-left"></i>
+        </button>
+        <button class="custom-carousel-control custom-carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+            <i class="fas fa-angle-right"></i>
+        </button>
+    </div>
+</div>
+
+<div id="anime-recommendation">
+    <div class="container3">
+        <div class="block_area block_area_recommendation">
+            <div class="block_area-header">
+                <h2 class="recommendation-heading">
+                    Recommendations
+                </h2>
+            </div>
+
+            @* <div class="block-area-content">
+            <div class="recommendation-list" id="recommendation-home">
+            <div class="swiper-container swiper-container-initialized swiper-container-horizontal">
+            <div class="swiper-wrapper">
+            @foreach (var anime in Model.AnimeRecommendations)
+            {
+            <div class="swiper-slide item-qtip" data-id="@anime.Id">
+            <div class="item">
+            <div class="number">
+            <span>@Model.AnimeRecommendations.IndexOf(anime) + 1</span>
+            <div class="film-title dynamic-name">@anime.Title</div>
+            </div>
+            <a href="/anime/@anime.Id" class="film-poster">
+            <img src="@anime.ImageUrl" class="film-poster-img" title="@anime.Title" alt="@anime.Title">
+            </a>
+            </div>
+            </div>
+            }
+            </div>
+            </div>
+            <div class="recommendation-navi">
+            <div class="navi-next" tabindex="0" role="button" aria-label="Next slide" aria-disabled="false"><i class="fas fa-angle-right"></i></div>
+            <div class="navi-prev swiper-button-disabled" tabindex="-1" role="button" aria-label="Previous slide" aria-disabled="true"><i class="fas fa-angle-left"></i></div>
+            </div>
+            </div>
+            </div> *@
+
+            <div class="block-area-content">
+                <div class="recommendation-list" id="recommendation-home">
+                    <div class="swiper-container swiper-container-initialized swiper-container-horizontal">
+                        <div class="swiper-wrapper" style="transition-duration: 0ms; transform: translate3d(0px, 0px, 0px);">
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="0" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>01</span>
+                                        <div class="film-title dynamic-name" data-jname="One Piece">One Piece</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/one-piece.jpg" class="film-poster-img ls-is-cached lazyloaded" title="One Piece" alt="One Piece">
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="1" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>02</span>
+                                        <div class="film-title dynamic-name" data-jname="Naruto Shippuden">Naruto Shippuden</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/naruto-shippuden.jpg" class="film-poster-img ls-is-cached lazyloaded" title="Naruto Shippuden" alt="Naruto Shippuden">
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="2" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>03</span>
+                                        <div class="film-title dynamic-name" data-jname="My Hero Academia">My Hero Academia</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/my-hero-academia.jpg" class="film-poster-img ls-is-cached lazyloaded" title="My Hero Academia" alt="My Hero Academia">
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="3" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>04</span>
+                                        <div class="film-title dynamic-name" data-jname="Wind Breaker">Wind Breaker</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/wind-breaker.jpg" class="film-poster-img ls-is-cached lazyloaded" title="Wind Breaker" alt="Wind Breaker">
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="4" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>05</span>
+                                        <div class="film-title dynamic-name" data-jname="Jujutsu Kaisen">Jujutsu Kaisen 2nd Season</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/jujutsu-kaisen.png" class="film-poster-img ls-is-cached lazyloaded" title="Jujutsu Kaisen" alt="Jujutsu Kaisen">
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="5" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>06</span>
+                                        <div class="film-title dynamic-name" data-jname="Chainsaw Man">Chainsaw Man</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/chainsaw-man.jpg" class="film-poster-img ls-is-cached lazyloaded" title="Chainsaw Man" alt="Chainsaw Man">
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="6" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>07</span>
+                                        <div class="film-title dynamic-name" data-jname="Naruto">Naruto</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/naruto.jpg" class="film-poster-img ls-is-cached lazyloaded" title="Naruto" alt="Naruto">
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="7" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>08</span>
+                                        <div class="film-title dynamic-name" data-jname="Naruto">Naruto</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/naruto.jpg" class="film-poster-img ls-is-cached lazyloaded" title="Naruto" alt="Naruto">
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="8" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>09</span>
+                                        <div class="film-title dynamic-name" data-jname="Naruto">Naruto</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/naruto.jpg" class="film-poster-img ls-is-cached lazyloaded" title="Naruto" alt="Naruto">
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide item-qtip swiper-slide-active" data-id="100" data-hasqtip="9" aria-describedby="qtip-0">
+                                <div class="item">
+                                    <div class="number">
+                                        <span>10</span>
+                                        <div class="film-title dynamic-name" data-jname="Naruto">Naruto</div>
+                                    </div>
+                                    <a href="/homepage.html" class="film-poster">
+                                        <img src="img/naruto.jpg" class="film-poster-img ls-is-cached lazyloaded" title="Naruto" alt="Naruto">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recommendation-navi">
+                        <div class="navi-next" tabindex="0" role="button" aria-label="Next slide" aria-disabled="false"><i class="fas fa-angle-right"></i></div>
+                        <div class="navi-prev swiper-button-disabled" tabindex="-1" role="button" aria-label="Previous slide" aria-disabled="true"><i class="fas fa-angle-left"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

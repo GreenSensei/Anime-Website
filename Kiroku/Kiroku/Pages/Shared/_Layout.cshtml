@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Kiroku</title>
+    <link rel="icon" type="image/x-icon" href="img/logo.png">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/stylesheet.css" asp-append-version="true" />
+</head>
+<body>
+    <div id="header" class="header-home">
+        <div class="container2">
+            <a href="/" id="logo">
+                <img src="img/kiroku-own.png" alt="anime site">
+            </a>
+
+            <div id="search">
+                <div class="search-content">
+                    <form action="Search" method="get" autocomplete="off">
+                        <input type="text" class="form-control search-input" name="keyword" placeholder="Search anime..." required>
+                        <button type="submit" class="search-icon"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="login">
+                <div class="button">
+                    <button type="button" class="btn btn-primary">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main role="main" class="container2">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
