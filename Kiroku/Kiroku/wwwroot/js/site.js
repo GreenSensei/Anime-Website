@@ -17,7 +17,6 @@
             })
             .catch(error => {
                 console.error('Error fetching search results:', error);
-                resultsContainer.innerHTML += '<p>Error fetching results.</p>';
             });
     }
 });

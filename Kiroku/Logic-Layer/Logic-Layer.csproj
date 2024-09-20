@@ -7,4 +7,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Data-Access-Layer\Data-Access-Layer.csproj" />
+    <ProjectReference Include="..\Logic-Layer-Entity\Logic-Layer-Entity.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,20 +1,26 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Logic_Layer_Entity;
+using Logic_Layer_Service;
+using Microsoft.Extensions.Configuration;
 
 namespace Kiroku.Pages
 {
     public class IndexModel : PageModel
     {
-        private readonly ILogger<IndexModel> _logger;
+        public List<Anime> AnimeRecommendations { get; set; }
 
-        public IndexModel(ILogger<IndexModel> logger)
+        private readonly AnimeService _animeService;
+
+        public IndexModel(IConfiguration configuration)
         {
-            _logger = logger;
+            string connectionString = configuration.GetConnectionString("DefaultConnection");
+            _animeService = new AnimeService(connectionString);
         }
 
         public void OnGet()
         {
-
+            AnimeRecommendations = _animeService.GetTopAnimeRecommendations();
         }
     }
 }

@@ -190,8 +190,8 @@ body {
 
 .container2 {
     width: 100%;
-    padding-right: 15px;
-    padding-left: 15px;
+    padding-right: 6px;
+    padding-left: 6px;
     margin-right: auto;
     margin-left: auto;
 }
@@ -846,4 +846,18 @@ a:not([href]) {
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+.dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .3);
+    display: inline-block;
+    margin: 3px 6px;
+}
+
+.index-page .film-item,
+.index-page .film-poster::after {
+    background: none; /* Remove gradient */
 }

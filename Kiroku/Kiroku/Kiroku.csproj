@@ -10,4 +10,9 @@
     <Folder Include="wwwroot\img\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Logic-Layer-Entity\Logic-Layer-Entity.csproj" />
+    <ProjectReference Include="..\Logic-Layer\Logic-Layer.csproj" />
+  </ItemGroup>
+
 </Project>
