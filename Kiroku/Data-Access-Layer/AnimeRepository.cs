@@ -18,33 +18,25 @@ namespace Data_Access_Layer
             _connectionString = connectionString;
         }
 
-        // Method to fetch the first 10 anime recommendations from the database
         public List<Anime> GetTopAnimeRecommendations()
         {
-            // Create a list to store the anime records
             List<Anime> animeList = new List<Anime>();
 
-            // Create SQL connection using the provided connection string
             using (SqlConnection connection = new SqlConnection(_connectionString))
             {
-                // Open the connection
                 connection.Open();
 
-                // Define the SQL query to fetch the top 10 anime records
                 string query = @"
                     SELECT TOP 10 ID, Title, Description, Episodes, Status, Aired, Demographic, Image
                     FROM dbo.Animes
                     ORDER BY ID ASC";
 
-                // Use SqlCommand to execute the query
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
-                    // Execute the query and get the results using SqlDataReader
                     using (SqlDataReader reader = command.ExecuteReader())
                     {
                         while (reader.Read())
                         {
-                            // Create a new Anime object for each row
                             var anime = new Anime(
                                 id: reader.GetInt32(0),            // ID
                                 title: reader.GetString(1),        // Title
@@ -56,7 +48,6 @@ namespace Data_Access_Layer
                                 image: reader.GetString(7)         // Image
                             );
 
-                            // Add the Anime object to the list
                             animeList.Add(anime);
                         }
                     }
@@ -102,6 +93,42 @@ namespace Data_Access_Layer
             }
 
             return animes;
+        }
+
+        public async Task<Anime> GetAnimeByIdAsync(int id)
+        {
+            Anime anime = null;
+
+            var query = "SELECT * FROM dbo.animes WHERE ID = @id";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@id", id);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (await reader.ReadAsync())
+                        {
+                            anime = new Anime(
+                                id: reader.GetInt32(0),            // ID
+                                title: reader.GetString(1),        // Title
+                                description: reader.GetString(2),  // Description
+                                episodes: reader.GetInt32(3),      // Episodes
+                                status: reader.GetString(4),       // Status
+                                aired: reader.GetString(5),        // Aired
+                                demographic: reader.GetString(6),  // Demographic
+                                image: reader.GetString(7)         // Image
+                            );
+                        }
+                    }
+                }
+            }
+
+            return anime;
         }
     }
 }

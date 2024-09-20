@@ -1,4 +1,12 @@
+using Logic_Layer_Service;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<AnimeService>(provider =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    return new AnimeService(connectionString);
+});
 
 // Add services to the container.
 builder.Services.AddRazorPages();

@@ -20,7 +20,6 @@ namespace Logic_Layer_Entity
             Image = image;
         }
 
-        // Private backing fields
         private int _id;
         private string _title;
         private string _description;
@@ -30,7 +29,6 @@ namespace Logic_Layer_Entity
         private string _demographic;
         private string _image;
 
-        // Public properties for encapsulation
         public int ID
         {
             get { return _id; }

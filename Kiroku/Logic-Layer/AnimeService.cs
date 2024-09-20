@@ -8,13 +8,11 @@ namespace Logic_Layer_Service
     {
         private readonly AnimeRepository _animeRepository;
 
-        // Initialize the service with the repository
         public AnimeService(string connectionString)
         {
             _animeRepository = new AnimeRepository(connectionString);
         }
 
-        // Method to get the top 10 anime recommendations
         public List<Anime> GetTopAnimeRecommendations()
         {
             return _animeRepository.GetTopAnimeRecommendations();
@@ -24,5 +22,11 @@ namespace Logic_Layer_Service
         {
             return _animeRepository.SearchAnimesAsync(searchTerm);
         }
+
+        public async Task<Anime> GetAnimeByIdAsync(int id)
+        {
+            return await _animeRepository.GetAnimeByIdAsync(id);
+        }
+
     }
 }
