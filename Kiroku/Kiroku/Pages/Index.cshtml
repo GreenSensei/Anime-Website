@@ -73,7 +73,7 @@
                                     <div class="swiper-slide item-qtip" data-id="@anime.ID">
                                         <div class="item">
                                             <div class="number">
-                                                <span>@(Model.AnimeRecommendations.IndexOf(anime) + 1)</span>
+                                                <span>@((Model.AnimeRecommendations.IndexOf(anime) + 1).ToString().PadLeft(2, '0'))</span>
                                                 <div class="film-title dynamic-name">@anime.Title</div>
                                             </div>
                                             <a href="/anime/@anime.ID" class="film-poster">
