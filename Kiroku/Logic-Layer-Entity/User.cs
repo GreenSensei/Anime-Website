@@ -17,10 +17,40 @@ namespace Logic_Layer_Entity
             Password = password;
         }
 
-        protected int ID;
-        protected string Name;
-        protected string Email;
-        protected string Username;
-        protected string Password;
+        private int _id;
+        private string _name;
+        private string _email;
+        private string _username;
+        private string _password;
+
+        public int ID
+        {
+            get { return _id; }
+            private set { _id = value; }
+        }
+
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; }
+        }
+
+        public string Email
+        {
+            get { return _email; }
+            set { _email = value; }
+        }
+
+        public string Username
+        {
+            get { return _username; }
+            set { _username = value; }
+        }
+
+        public string Password
+        {
+            get { return _password; }
+            private set { _password = value; }
+        }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -17,11 +18,40 @@ namespace Logic_Layer_Entity
             Created_At = created_at;
         }
 
-        protected int ID;
-        protected int User_ID;
-        protected int Anime_ID;
-        protected string Comment_Text;
-        protected DateTime Created_At;
+        private int _id;
+        private int _user_id;
+        private int _anime_id;
+        private string _comment_text;
+        private DateTime _created_at;
 
+        public int ID
+        {
+            get { return _id; }
+            private set { _id = value; }
+        }
+
+        public int User_ID
+        {
+            get { return _user_id; }
+            private set { _user_id = value;}
+        }
+
+        public int Anime_ID
+        {
+            get { return _anime_id; }
+            private set { _anime_id = value;}
+        }
+
+        public string Comment_Text
+        {
+            get { return _comment_text; }
+            set { _comment_text = value;}
+        }
+
+        public DateTime Created_At
+        {
+            get { return _created_at; }
+            set { _created_at = value;}
+        }
     }
 }

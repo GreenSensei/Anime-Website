@@ -861,3 +861,18 @@ a:not([href]) {
 .index-page .film-poster::after {
     background: none; /* Remove gradient */
 }
+
+.badg-level.level-a {
+    background-image: url(../img/admin.png);
+}
+
+.badg-level {
+    width: 16px;
+    height: 16px;
+    background-size: cover;
+    background-position: center center;
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: sub;
+    flex-shrink: 0;
+}
