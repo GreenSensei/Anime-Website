@@ -1,0 +1,129 @@
+﻿using Logic_Layer_Entity;
+using Microsoft.Data.SqlClient;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Data_Access_Layer
+{
+    public class CommentRepository
+    {
+        private readonly string _connectionString;
+        private readonly AnimeRepository _animeRepository;
+        private readonly UserRepository _userRepository;
+
+        public CommentRepository(string connectionString, AnimeRepository animeRepository, UserRepository userRepository)
+        {
+            _connectionString = connectionString;
+            _animeRepository = animeRepository;
+            _userRepository = userRepository;
+        }
+
+        public void AddComment(Comment comment)
+        {
+            var query = @"
+                INSERT INTO Comments (user_id, anime_id, comment_text, created_at) 
+                VALUES (@user_id, @anime_id, @comment_text, @created_at)";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@user_id", comment.User.ID);
+                    command.Parameters.AddWithValue("@anime_id", comment.Anime.ID);
+                    command.Parameters.AddWithValue("@comment_text", comment.Comment_Text);
+                    command.Parameters.AddWithValue("@created_at", comment.Created_At);
+
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        public List<Comment> GetCommentsByAnime(int animeId)
+        {
+            var comments = new List<Comment>();
+            var query = "SELECT * FROM Comments WHERE anime_id = @anime_id";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@anime_id", animeId);
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            var comment = MapReaderToComment(reader);
+                            comments.Add(comment);
+                        }
+                    }
+                }
+            }
+
+            return comments;
+        }
+
+        public void DeleteComment(int commentId)
+        {
+            var query = "DELETE FROM Comments WHERE id = @id";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@id", commentId);
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        public Comment GetCommentById(int commentId)
+        {
+            Comment comment = null;
+            var query = "SELECT * FROM Comments WHERE id = @id";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@id", commentId);
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            comment = MapReaderToComment(reader);
+                        }
+                    }
+                }
+            }
+
+            return comment;
+        }
+
+        private Comment MapReaderToComment(SqlDataReader reader)
+        {
+            int commentId = reader.GetInt32(0);
+            int userId = reader.GetInt32(1);
+            int animeId = reader.GetInt32(2);
+            string commentText = reader.GetString(3);
+            DateTime createdAt = reader.GetDateTime(4);
+
+            User user = _userRepository.GetUserById(userId);
+            Anime anime = _animeRepository.GetAnimeById(animeId);
+
+            return new Comment(commentId, user, anime, commentText, createdAt);
+        }
+    }
+}

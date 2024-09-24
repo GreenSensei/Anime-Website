@@ -1,6 +1,29 @@
 using Logic_Layer_Service;
+using Data_Access_Layer;
+using Logic_Layer;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<AnimeRepository>(provider =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    return new AnimeRepository(connectionString);
+});
+
+builder.Services.AddScoped<UserRepository>(provider =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    return new UserRepository(connectionString);
+});
+
+builder.Services.AddScoped<CommentRepository>(provider =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    var animeRepository = provider.GetRequiredService<AnimeRepository>();
+    var userRepository = provider.GetRequiredService<UserRepository>();
+
+    return new CommentRepository(connectionString, animeRepository, userRepository);
+});
 
 builder.Services.AddScoped<AnimeService>(provider =>
 {
@@ -8,16 +31,19 @@ builder.Services.AddScoped<AnimeService>(provider =>
     return new AnimeService(connectionString);
 });
 
-// Add services to the container.
+builder.Services.AddScoped<CommentService>(provider =>
+{
+    var commentRepository = provider.GetRequiredService<CommentRepository>();
+    return new CommentService(commentRepository);
+});
+
 builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 

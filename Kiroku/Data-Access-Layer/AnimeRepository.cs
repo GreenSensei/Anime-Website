@@ -95,23 +95,23 @@ namespace Data_Access_Layer
             return animes;
         }
 
-        public async Task<Anime> GetAnimeByIdAsync(int id)
+        public Anime GetAnimeById(int id)
         {
             Anime anime = null;
 
-            var query = "SELECT * FROM dbo.animes WHERE ID = @id";
+            string query = "SELECT * FROM dbo.Animes WHERE ID = @id";
 
             using (var connection = new SqlConnection(_connectionString))
             {
-                await connection.OpenAsync();
+                connection.Open();
 
                 using (var command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@id", id);
 
-                    using (var reader = await command.ExecuteReaderAsync())
+                    using (var reader = command.ExecuteReader())
                     {
-                        if (await reader.ReadAsync())
+                        if (reader.Read())
                         {
                             anime = new Anime(
                                 id: reader.GetInt32(0),            // ID

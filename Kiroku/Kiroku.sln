@@ -7,11 +7,13 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kiroku-Desktop", "Kiroku-De
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kiroku", "Kiroku\Kiroku.csproj", "{15AF4200-5180-4769-A4C8-2717181A5F79}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logic-Layer-Entity", "Logic-Layer-Entity\Logic-Layer-Entity.csproj", "{BDC61905-C734-47A2-8282-BD94A1EE7215}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Logic-Layer-Entity", "Logic-Layer-Entity\Logic-Layer-Entity.csproj", "{BDC61905-C734-47A2-8282-BD94A1EE7215}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Logic-Layer", "Logic-Layer\Logic-Layer.csproj", "{698F0F97-154A-48ED-8BED-99BA613A113A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Logic-Layer", "Logic-Layer\Logic-Layer.csproj", "{698F0F97-154A-48ED-8BED-99BA613A113A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Data-Access-Layer", "Data-Access-Layer\Data-Access-Layer.csproj", "{C3D5F70A-19B7-4705-87CC-E05C67D39EFC}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Data-Access-Layer", "Data-Access-Layer\Data-Access-Layer.csproj", "{C3D5F70A-19B7-4705-87CC-E05C67D39EFC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utilities", "Utilities\Utilities.csproj", "{B0A61F06-E086-4517-9097-E4328455FFF3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +41,10 @@ Global
 		{C3D5F70A-19B7-4705-87CC-E05C67D39EFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C3D5F70A-19B7-4705-87CC-E05C67D39EFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C3D5F70A-19B7-4705-87CC-E05C67D39EFC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0A61F06-E086-4517-9097-E4328455FFF3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0A61F06-E086-4517-9097-E4328455FFF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0A61F06-E086-4517-9097-E4328455FFF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0A61F06-E086-4517-9097-E4328455FFF3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

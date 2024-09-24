@@ -859,7 +859,7 @@ a:not([href]) {
 
 .index-page .film-item,
 .index-page .film-poster::after {
-    background: none; /* Remove gradient */
+    background: none;
 }
 
 .badg-level.level-a {
@@ -875,4 +875,11 @@ a:not([href]) {
     margin-right: 5px;
     vertical-align: sub;
     flex-shrink: 0;
+}
+
+.cw_l-line .ihead > span.comment-time {
+    font-size: .9em;
+    color: #888;
+    margin-left: 15px;
+    font-weight: 500;
 }

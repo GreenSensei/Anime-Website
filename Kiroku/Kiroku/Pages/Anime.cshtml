@@ -27,12 +27,12 @@
                 <div class="clearfix"></div>
             </div>
 
-            <!-- Comments Area (Placeholder) -->
+            <!-- Comments Area -->
             <div class="show-comments">
                 <div id="content-comments" class="comments-wrap">
                     <div class="sc-header">
                         <div class="sc-h-title">
-                            <i class="far fa-comment-alt me-2"></i>3<span> Comments</span>
+                            <i class="far fa-comment-alt me-2"></i>@Model.Comments.Count() <span> Comments</span>
                         </div>
                         <div class="sc-h-sort">
                             <a class="btn btn-sm" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -47,65 +47,46 @@
                         <div class="clearfix"></div>
                     </div>
 
-                    <!-- Comment Input Area (Placeholder) -->
+                    <!-- Comment Input Area -->
                     <div class="comment-input">
                         <div class="ci-form">
-                            <div class="user-name">
-                                You must be <a class="link-highlight ms-1 me-1" href="Login" data-toggle="modal" data-target="#modallogin">login</a>
-                                to post a comment
-                            </div>
-                            <form class="preform preform-dark comment-form">
-                                <textarea class="form-control form-control-textarea comment-subject" placeholder="Leave a comment" required=""></textarea>
-                                <div class="ci-buttons" id="df-cm-buttons" style="">
-                                    <div class="alert alert-danger cm-error mt-1" style="display: none;"></div>
-                                    <div class="ci-b-right">
-                                        <div class="cb-li"><a class="btn btn-sm btn-secondary" id="df-cm-close">Close</a></div>
-                                        <div class="cb-li">
+                            @if (User.Identity.IsAuthenticated)
+                            {
+                                <form method="post" asp-page-handler="AddComment">
+                                    <input type="hidden" name="animeId" value="@Model.Anime.ID" />
+                                    <textarea name="content" class="form-control form-control-textarea comment-subject" placeholder="Leave a comment" required></textarea>
+                                    <div class="ci-buttons">
+                                        <div class="ci-b-right">
                                             <button class="btn btn-sm btn-primary ms-2">Comment</button>
                                         </div>
                                     </div>
+                                </form>
+                            }
+                            else
+                            {
+                                <div class="user-name">
+                                    You must be <a class="link-highlight ms-1 me-1" href="Login">logged in</a> to post a comment.
                                 </div>
-                            </form>
+                            }
                         </div>
                     </div>
 
-                    <!-- Comments List (Placeholder) -->
                     <div class="list-comment">
                         <div class="cw_list">
-                            <!-- Individual Comment (Placeholder) -->
-                            <div class="cw_l-line">
-                                <div class="info">
-                                    <div class="ihead">
-                                        <i class="badg-level level-a up-1"></i>
-                                        <p>GreenSensei</p>
-                                    </div>
-                                    <div class="ibody">
-                                        <p>Best anime ever!</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Individual Comment (Placeholder) -->
-                            <div class="cw_l-line">
-                                <div class="info">
-                                    <div class="ihead">
-                                        <p>BlueSensei</p>
-                                    </div>
-                                    <div class="ibody">
-                                        <p>Overrated asf..</p>
+                            @foreach (var comment in Model.Comments)
+                            {
+                                <div class="cw_l-line">
+                                    <div class="info">
+                                        <div class="ihead">
+                                            <p>@comment.User.Username</p>
+                                            <span class="comment-time">@Utilities.TimeFormatter.ToTimeAgo(comment.Created_At)</span>
+                                        </div>
+                                        <div class="ibody">
+                                            <p>@comment.Comment_Text</p>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <!-- Individual Comment (Placeholder) -->
-                            <div class="cw_l-line">
-                                <div class="info">
-                                    <div class="ihead">
-                                        <p>RedSensei</p>
-                                    </div>
-                                    <div class="ibody">
-                                        <p>IDGAFFFFFFFF!!!!!</p>
-                                    </div>
-                                </div>
-                            </div>
+                            }
                         </div>
                     </div>
                 </div>

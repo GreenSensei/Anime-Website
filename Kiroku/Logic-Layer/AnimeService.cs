@@ -23,10 +23,9 @@ namespace Logic_Layer_Service
             return _animeRepository.SearchAnimesAsync(searchTerm);
         }
 
-        public async Task<Anime> GetAnimeByIdAsync(int id)
+        public Anime GetAnimeById(int id)
         {
-            return await _animeRepository.GetAnimeByIdAsync(id);
+            return _animeRepository.GetAnimeById(id);
         }
-
     }
 }

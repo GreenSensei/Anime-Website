@@ -12,8 +12,8 @@ namespace Logic_Layer_Entity
         public Comment(int id, User user, Anime anime, string comment_text, DateTime created_at)
         {
             ID = id;
-            _user = user;
-            _anime = anime;
+            User = user;
+            Anime = anime;
             Comment_Text = comment_text;
             Created_At = created_at;
         }
