@@ -9,18 +9,18 @@ namespace Logic_Layer_Entity
 {
     public class Comment
     {
-        public Comment(int id, int user_id, int anime_id, string comment_text, DateTime created_at)
+        public Comment(int id, User user, Anime anime, string comment_text, DateTime created_at)
         {
             ID = id;
-            User_ID = user_id;
-            Anime_ID = anime_id;
+            _user = user;
+            _anime = anime;
             Comment_Text = comment_text;
             Created_At = created_at;
         }
 
         private int _id;
-        private int _user_id;
-        private int _anime_id;
+        private User _user;
+        private Anime _anime;
         private string _comment_text;
         private DateTime _created_at;
 
@@ -30,16 +30,16 @@ namespace Logic_Layer_Entity
             private set { _id = value; }
         }
 
-        public int User_ID
+        public User User
         {
-            get { return _user_id; }
-            private set { _user_id = value;}
+            get { return _user; }
+            set { _user = value; }
         }
 
-        public int Anime_ID
+        public Anime Anime
         {
-            get { return _anime_id; }
-            private set { _anime_id = value;}
+            get { return _anime; }
+            set { _anime = value;}
         }
 
         public string Comment_Text
