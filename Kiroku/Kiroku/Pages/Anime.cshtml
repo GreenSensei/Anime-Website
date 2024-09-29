@@ -13,6 +13,13 @@
             <div class="anime-title">
                 <h1>@Model.Anime.Title</h1>
             </div>
+
+            <div class="anime-information">
+                <div>
+                    <p>@Model.Anime.Demographic <span class="dot"></span> @Model.Anime.Status <span class="dot"></span> @Model.Anime.Episodes</p>
+                </div>
+            </div>
+
             <div class="anime-description">
                 <div class="text">
                     @Model.Anime.Description
