@@ -19,6 +19,47 @@
                 </div>
             </div>
 
+            <div class="anime-rating">
+                <h3>
+                    @if (Model.AverageRating > 0)
+                    {
+                        <span class="avarage-score"><span class="star-icon"><i class="fa fa-star"></i></span> <span class="score">@Model.AverageRating</span><span class="out-of"> / 5</span></span>
+                    }
+                    else
+                    {
+                        <span>No rating available</span>
+                    }
+                </h3>
+            </div>
+
+
+            <div class="rating-section">
+                <!-- Button to open the star rating -->
+                <button id="rateButton" class="btn btn-outline-primary">
+                    <i class="far fa-star"></i> Rate
+                </button>
+
+                <!-- Star rating form, hidden initially -->
+                <div id="starRating" class="rating-form" style="display:none; margin-top: 10px;">
+                    <form method="post" asp-page-handler="SubmitRating">
+                        <input type="hidden" name="animeId" value="@Model.Anime.ID" />
+                        <div class="rate">
+                            <input type="radio" id="star5" name="rate" value="5" />
+                            <label for="star5" title="5 stars">5 stars</label>
+                            <input type="radio" id="star4" name="rate" value="4" />
+                            <label for="star4" title="4 stars">4 stars</label>
+                            <input type="radio" id="star3" name="rate" value="3" />
+                            <label for="star3" title="3 stars">3 stars</label>
+                            <input type="radio" id="star2" name="rate" value="2" />
+                            <label for="star2" title="2 stars">2 stars</label>
+                            <input type="radio" id="star1" name="rate" value="1" />
+                            <label for="star1" title="1 star">1 star</label>
+                        </div>
+                        <button class="btn btn-sm btn-primary mt-2">Submit</button>
+                    </form>
+                </div>
+            </div>
+
             <!-- Comment Header -->
             <div class="block_area-header block_area-header-tabs">
                 <div class="float-left bah-heading me-4">

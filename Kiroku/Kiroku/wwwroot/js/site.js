@@ -70,3 +70,12 @@ document.addEventListener('DOMContentLoaded', function () {
     // Initial setup
     updateSliderPosition();
 });
+
+document.getElementById("rateButton").addEventListener("click", function () {
+    var ratingForm = document.getElementById("starRating");
+    if (ratingForm.style.display === "none") {
+        ratingForm.style.display = "block";
+    } else {
+        ratingForm.style.display = "none";
+    }
+});

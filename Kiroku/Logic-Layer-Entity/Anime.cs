@@ -20,6 +20,11 @@ namespace Logic_Layer_Entity
             Image = image;
         }
 
+        public Anime(int id)
+        {
+            ID = id;
+        }
+
         private int _id;
         private string _title;
         private string _description;
