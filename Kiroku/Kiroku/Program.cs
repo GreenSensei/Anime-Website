@@ -19,6 +19,7 @@ builder.Services.AddScoped<UserRepository>(provider =>
 builder.Services.AddScoped<CommentRepository>(provider =>
 {
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    //SOLID learn the principles*
     var animeRepository = provider.GetRequiredService<AnimeRepository>();
     var userRepository = provider.GetRequiredService<UserRepository>();
 

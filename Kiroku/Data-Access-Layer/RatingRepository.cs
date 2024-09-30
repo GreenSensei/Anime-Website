@@ -19,7 +19,7 @@ namespace Data_Access_Layer
 
         public void UpsertRating(Rating rating)
         {
-            string selectQuery = "SELECT COUNT(*) FROM ratings WHERE user_id = @UserId AND anime_id = @AnimeId";
+            string selectQuery = "SELECT COUNT(id) FROM ratings WHERE user_id = @UserId AND anime_id = @AnimeId";
             string insertQuery = "INSERT INTO ratings (user_id, anime_id, rating_value, created_at) VALUES (@UserId, @AnimeId, @RatingScore, @CreatedAt)";
             string updateQuery = "UPDATE ratings SET rating_value = @RatingScore, created_at = @CreatedAt WHERE user_id = @UserId AND anime_id = @AnimeId";
 
