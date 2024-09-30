@@ -37,6 +37,12 @@ builder.Services.AddScoped<CommentService>(provider =>
     return new CommentService(commentRepository);
 });
 
+builder.Services.AddScoped<RatingService>(provider =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    return new RatingService(connectionString);
+});
+
 builder.Services.AddRazorPages();
 
 var app = builder.Build();

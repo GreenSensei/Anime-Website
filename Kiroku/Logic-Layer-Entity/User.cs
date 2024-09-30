@@ -17,6 +17,11 @@ namespace Logic_Layer_Entity
             Password = password;
         }
 
+        public User(int id)
+        {
+            ID = id;
+        }
+
         private int _id;
         private string _name;
         private string _email;

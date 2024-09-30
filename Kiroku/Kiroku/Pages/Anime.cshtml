@@ -6,13 +6,74 @@
 
 <div id="main-wrapper" class="layout-page">
     <div class="anime-page">
-        <div class="anime-image">
-            <img src="/@Model.Anime.Image" alt="@Model.Anime.Title">
-        </div>
         <div class="anime-details">
-            <div class="anime-title">
-                <h1>@Model.Anime.Title</h1>
+            <div class="anime-title-bar">
+                <!-- Title and information (left side) -->
+                <div class="title-info-left">
+                    <div class="anime-title">
+                        <h1>@Model.Anime.Title</h1>
+                    </div>
+
+                    <div class="anime-information">
+                        <p>@Model.Anime.Demographic <span class="dot"></span> @Model.Anime.Status <span class="dot"></span> @Model.Anime.Episodes</p>
+                    </div>
+                </div>
+
+                <!-- Rating and rating section (right side) -->
+                <div class="rating-right">
+                    <div class="anime-rating">
+                        <h3>
+                            @if (Model.AverageRating > 0)
+                            {
+                                <span class="avarage-score"><span class="star-icon"><i class="fa fa-star"></i></span> <span class="score">@Model.AverageRating</span><span class="out-of"> / 5</span></span>
+                            }
+                            else
+                            {
+                                <span>No rating available</span>
+                            }
+                        </h3>
+                    </div>
+
+                    <div class="rating-section">
+                        <button id="rateButton" class="btn btn-outline-primary">
+                            <i class="far fa-star"></i> Rate
+                        </button>
+                        <div id="starRating" class="rating-form" style="display:none; margin-top: 10px;">
+                            <form method="post" asp-page-handler="SubmitRating">
+                                <input type="hidden" name="animeId" value="@Model.Anime.ID" />
+                                <div class="rate">
+                                    <input type="radio" id="star5" name="rate" value="5" />
+                                    <label for="star5" title="5 stars">5 stars</label>
+                                    <input type="radio" id="star4" name="rate" value="4" />
+                                    <label for="star4" title="4 stars">4 stars</label>
+                                    <input type="radio" id="star3" name="rate" value="3" />
+                                    <label for="star3" title="3 stars">3 stars</label>
+                                    <input type="radio" id="star2" name="rate" value="2" />
+                                    <label for="star2" title="2 stars">2 stars</label>
+                                    <input type="radio" id="star1" name="rate" value="1" />
+                                    <label for="star1" title="1 star">1 star</label>
+                                </div>
+                                <button class="btn btn-sm btn-primary mt-2">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
             </div>
+
+            <div class="anime-image">
+                <!-- Anime Image -->
+                <div class="image-wrapper">
+                    <img src="/@Model.Anime.Image" alt="@Model.Anime.Title">
+                </div>
+
+                <!-- Trailer placeholder -->
+                <div class="trailer-wrapper">
+                    <div class="trailer-placeholder">
+                        <p>No trailer available</p>
+                    </div>
+                </div>
+            </div>
+
             <div class="anime-description">
                 <div class="text">
                     @Model.Anime.Description
