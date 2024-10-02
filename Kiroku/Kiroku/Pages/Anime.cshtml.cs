@@ -25,9 +25,14 @@ namespace Kiroku.Pages
         public decimal AverageRating { get; set; }
         public Rating UserRating { get; set; }
 
-        public void OnGet(int id)
+        public IActionResult OnGet(int id)
         {
             Anime = _animeService.GetAnimeById(id);
+            if (Anime == null)
+            {
+                return Redirect("/Index");  
+            }
+            
             Comments = _commentService.GetCommentsByAnime(id);
             AverageRating = _ratingService.GetAverageRating(id);
 
@@ -36,6 +41,8 @@ namespace Kiroku.Pages
                 int userId = 1;
                 UserRating = _ratingService.GetUserRating(userId, id);
             }
+
+            return Page();
         }
 
         public IActionResult OnPostSubmitRating(int animeId, int rate)
