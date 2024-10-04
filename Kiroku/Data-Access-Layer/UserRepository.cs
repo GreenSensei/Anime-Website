@@ -17,6 +17,46 @@ namespace Data_Access_Layer
             _connectionString = connectionString;
         }
 
+        public User Login(string username, string password)
+        {
+            User user = null;
+            try
+            {
+                using (SqlConnection conn = new(_connectionString))
+                {
+                    conn.Open();
+                    string query = "SELECT * FROM Users WHERE UserName = @UserName AND Password = @Password";
+
+                    using (SqlCommand cmd = new(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@UserName", username);
+                        cmd.Parameters.AddWithValue("@Password", password);
+
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                user = new User(
+                                    (int)reader["ID"],
+                                    reader["Name"].ToString(),
+                                    reader["Email"].ToString(),
+                                    reader["Username"].ToString(),
+                                    reader["Password"].ToString()
+                                );
+                            }
+
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+
+            return user;
+        }
+
         public User GetUserById(int id)
         {
             User user = null;

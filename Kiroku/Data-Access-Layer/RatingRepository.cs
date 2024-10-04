@@ -82,7 +82,7 @@ namespace Data_Access_Layer
                             return new Rating(
                                 new User(userId), 
                                 new Anime(animeId), 
-                                reader.GetDecimal(0), 
+                                reader.GetInt32(0), 
                                 reader.GetDateTime(1) 
                             );
                         }

@@ -173,7 +173,6 @@ body {
 
     #header .btn {
         margin-right: 39px;
-        width: 70px;
         height: 40px;
         font-weight: 600;
         background: #00c4b5;
@@ -1026,4 +1025,44 @@ a:not([href]) {
 .fd-infor {
     font-size: 15px;
     color: #FFFFFFB3;
+}
+
+.login {
+    margin-top: 20px;
+}
+
+.button-container {
+    display: flex;
+    justify-content: space-around;
+}
+
+.login-form-button {
+    width: 200px;
+}
+
+.container4 {
+    max-width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card {
+    margin-top: 150px; /* Space from top */
+    background-color: #00c4b5; /* White background for card */
+    border-radius: 5px; /* Rounded corners */
+    padding: 30px; /* Padding inside the card */
+}
+
+.card-title {
+    color: #201f31; /* Blue color for title */
+    font-weight: bold; /* Bold font */
+}
+
+.card-text{
+    color: #201f31;
+}
+
+.spinner-border {
+    margin-top: 20px; /* Space above spinner */
+    color: #201f31; /* Blue color for spinner */
 }

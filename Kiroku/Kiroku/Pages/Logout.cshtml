@@ -1,0 +1,22 @@
+﻿@page
+@model Kiroku.Pages.LogoutModel
+@{
+    ViewData["Title"] = "Logout";
+}
+<div class="container4 text-center mt-5">
+    <div class="card shadow-lg">
+        <div class="card-body">
+            <h2 class="card-title">You have been logged out</h2>
+            <p class="card-text">Redirecting to the homepage...</p>
+            <div class="spinner-border" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    setTimeout(function () {
+        window.location.href = '/';
+    }, 1500);
+</script>

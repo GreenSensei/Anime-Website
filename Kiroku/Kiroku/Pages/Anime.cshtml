@@ -1,7 +1,7 @@
 ﻿@page "{id:int?}"
 @model Kiroku.Pages.AnimeModel
 @{
-    ViewData["Title"] = @Model.Anime.Title;
+    ViewData["Title"] = Model.Anime?.Title ?? "Unknown Anime";
 }
 
 <div id="main-wrapper" class="layout-page">
@@ -126,7 +126,7 @@
                             else
                             {
                                 <div class="user-name">
-                                    You must be <a class="link-highlight ms-1 me-1" href="Login">logged in</a> to post a comment.
+                                    You must be <a class="link-highlight ms-1 me-1" href="/Login">logged in</a> to post a comment.
                                 </div>
                             }
                         </div>
