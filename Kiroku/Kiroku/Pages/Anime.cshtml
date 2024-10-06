@@ -39,7 +39,7 @@
                             <i class="far fa-star"></i> Rate
                         </button>
                         <div id="starRating" class="rating-form" style="display:none; margin-top: 10px;">
-                            <form method="post" asp-page-handler="SubmitRating">
+                            <form method="post" asp-page-handler="SubmitRating" onsubmit="return validateRating()">
                                 <input type="hidden" name="animeId" value="@Model.Anime.ID" />
                                 <div class="rate">
                                     <input type="radio" id="star5" name="rate" value="5" />
@@ -53,7 +53,7 @@
                                     <input type="radio" id="star1" name="rate" value="1" />
                                     <label for="star1" title="1 star">1 star</label>
                                 </div>
-                                <button class="btn btn-sm btn-primary mt-2">Submit</button>
+                                <button id="submitBtn" class="btn btn-sm btn-primary mt-2" disabled>Submit</button>
                             </form>
                         </div>
                     </div>

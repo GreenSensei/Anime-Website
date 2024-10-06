@@ -79,3 +79,23 @@ document.getElementById("rateButton").addEventListener("click", function () {
         ratingForm.style.display = "none";
     }
 });
+
+const ratingInputs = document.querySelectorAll('input[name="rate"]');
+const submitBtn = document.getElementById('submitBtn');
+
+ratingInputs.forEach(input => {
+    input.addEventListener('change', function () {
+        submitBtn.disabled = false;
+    });
+});
+
+function validateRating() {
+    const isChecked = Array.from(ratingInputs).some(input => input.checked);
+
+    if (!isChecked) {
+        alert('Please select a rating before submitting.');
+        return false;
+    }
+
+    return true;
+}

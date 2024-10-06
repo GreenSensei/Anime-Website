@@ -1,0 +1,58 @@
+﻿@page
+@model Kiroku.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="register-page" id="main-wrapper">
+    <h2>Register</h2>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <div class="container login">
+        <form method="post">
+            <div class="form-group">
+                <div class="mb-3">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" class="form-control" required />
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="mb-3">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" required />
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="mb-3">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" required />
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="mb-3">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" required />
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="mb-3">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirmPassword" class="form-control" required />
+                </div>
+            </div>
+            <div class="button-container">
+                <button type="submit" class="register-form-button btn btn-primary">Register</button>
+            </div>
+        </form>
+    </div>
+
+    <p>
+        Already have an account? <a href="/Login">Login here</a>.
+    </p>
+</div>

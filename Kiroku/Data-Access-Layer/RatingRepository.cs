@@ -34,7 +34,7 @@ namespace Data_Access_Layer
 
                     int count = (int)selectCommand.ExecuteScalar();
 
-                    if (count > 0)
+                    if (count >= 1)
                     {
                         using (SqlCommand updateCommand = new SqlCommand(updateQuery, connection))
                         {

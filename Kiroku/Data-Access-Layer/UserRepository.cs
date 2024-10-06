@@ -12,6 +12,7 @@ namespace Data_Access_Layer
     {
         private readonly string _connectionString;
 
+
         public UserRepository(string connectionString)
         {
             _connectionString = connectionString;
@@ -22,15 +23,15 @@ namespace Data_Access_Layer
             User user = null;
             try
             {
-                using (SqlConnection conn = new(_connectionString))
+                using (SqlConnection conn = new SqlConnection(_connectionString))
                 {
                     conn.Open();
-                    string query = "SELECT * FROM Users WHERE UserName = @UserName AND Password = @Password";
 
-                    using (SqlCommand cmd = new(query, conn))
+                    string query = "SELECT * FROM Users WHERE UserName = @UserName";
+
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@UserName", username);
-                        cmd.Parameters.AddWithValue("@Password", password);
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
@@ -43,8 +44,12 @@ namespace Data_Access_Layer
                                     reader["Username"].ToString(),
                                     reader["Password"].ToString()
                                 );
-                            }
 
+                                if (!BCrypt.Net.BCrypt.Verify(password, user.Password))
+                                {
+                                    return null;
+                                }
+                            }
                         }
                     }
                 }
@@ -56,6 +61,35 @@ namespace Data_Access_Layer
 
             return user;
         }
+
+
+        public bool CreateUser(User user)
+        {
+            try
+            {
+                using (SqlConnection conn = new SqlConnection(_connectionString))
+                {
+                    conn.Open();
+                    string query = "INSERT INTO Users (Name, Email, Username, Password) VALUES (@Name, @Email, @Username, @Password)";
+
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@Name", user.Name);
+                        cmd.Parameters.AddWithValue("@Email", user.Email);
+                        cmd.Parameters.AddWithValue("@Username", user.Username);
+                        cmd.Parameters.AddWithValue("@Password", user.Password);
+
+                        int rowsAffected = cmd.ExecuteNonQuery();
+                        return rowsAffected > 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
 
         public User GetUserById(int id)
         {

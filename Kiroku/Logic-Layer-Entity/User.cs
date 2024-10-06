@@ -22,6 +22,11 @@ namespace Logic_Layer_Entity
             ID = id;
         }
 
+        public User()
+        {
+
+        }
+
         private int _id;
         private string _name;
         private string _email;
@@ -55,7 +60,7 @@ namespace Logic_Layer_Entity
         public string Password
         {
             get { return _password; }
-            private set { _password = value; }
+            set { _password = value; }
         }
     }
 }

@@ -11,6 +11,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Logic-Layer-Entity\Logic-Layer-Entity.csproj" />
     <ProjectReference Include="..\Logic-Layer\Logic-Layer.csproj" />
     <ProjectReference Include="..\Utilities\Utilities.csproj" />

@@ -16,6 +16,11 @@ namespace Logic_Layer
             _userRepository = new UserRepository(connectionString);
         }
 
+        public bool CreateUser(User user)
+        {
+            return _userRepository.CreateUser(user);
+        }
+
         public User Login(string username, string password)
         {
             User user = _userRepository.Login(username, password);
