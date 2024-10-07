@@ -2,12 +2,13 @@ using Logic_Layer;
 using Logic_Layer_Entity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.ComponentModel.DataAnnotations;
 
 namespace Kiroku.Pages
 {
     public class RegisterModel : PageModel
     {
-        private readonly UserService _userService;  // Inject UserService to handle user operations
+        private readonly UserService _userService;
 
         public RegisterModel(UserService userService)
         {
@@ -15,18 +16,23 @@ namespace Kiroku.Pages
         }
 
         [BindProperty]
+        [Required]
         public string Name { get; set; }
 
         [BindProperty]
+        [Required]
         public string Username { get; set; }
 
         [BindProperty]
+        [Required]
         public string Email { get; set; }
 
         [BindProperty]
+        [Required]
         public string Password { get; set; }
 
         [BindProperty]
+        [Required]
         public string ConfirmPassword { get; set; }
 
         public string ErrorMessage { get; set; }
