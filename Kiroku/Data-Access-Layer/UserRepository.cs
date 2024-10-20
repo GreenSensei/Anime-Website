@@ -123,23 +123,6 @@ namespace Data_Access_Layer
             return user;
         }
 
-        public void AddUser(User user)
-        {
-            string query = "INSERT INTO dbo.Users (Name, Email, Username, Password) VALUES (@name, @email, @username, @password)";
-
-            using (SqlConnection connection = new SqlConnection(_connectionString))
-            {
-                SqlCommand cmd = new SqlCommand(query, connection);
-                cmd.Parameters.AddWithValue("@name", user.Name);
-                cmd.Parameters.AddWithValue("@email", user.Email);
-                cmd.Parameters.AddWithValue("@username", user.Username);
-                cmd.Parameters.AddWithValue("@password", user.Password); // Assuming password is already hashed
-
-                connection.Open();
-                cmd.ExecuteNonQuery();
-            }
-        }
-
         public void UpdateUser(User user)
         {
             string query = "UPDATE dbo.Users SET Name = @name, Email = @email, Username = @username WHERE ID = @id";
