@@ -42,6 +42,8 @@
             txt_Title = new TextBox();
             label2 = new Label();
             label1 = new Label();
+            label7 = new Label();
+            txt_Aired = new TextBox();
             ((System.ComponentModel.ISupportInitialize)pic_Anime).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numeric_Episodes).BeginInit();
             SuspendLayout();
@@ -93,7 +95,7 @@
             // 
             label5.AutoSize = true;
             label5.ForeColor = Color.White;
-            label5.Location = new Point(71, 220);
+            label5.Location = new Point(70, 246);
             label5.Name = "label5";
             label5.Size = new Size(79, 15);
             label5.TabIndex = 23;
@@ -103,7 +105,7 @@
             // 
             combo_Demographic.FormattingEnabled = true;
             combo_Demographic.Items.AddRange(new object[] { "Shonen", "Shojo", "Seinen", "Action", "Romance", "Comedy", "Drama", "Horror", "Thriller", "Sci-fi", "Adventure", "Mystery" });
-            combo_Demographic.Location = new Point(174, 217);
+            combo_Demographic.Location = new Point(173, 243);
             combo_Demographic.Name = "combo_Demographic";
             combo_Demographic.Size = new Size(121, 23);
             combo_Demographic.TabIndex = 22;
@@ -178,10 +180,29 @@
             label1.TabIndex = 14;
             label1.Text = "Title";
             // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.ForeColor = Color.White;
+            label7.Location = new Point(70, 216);
+            label7.Name = "label7";
+            label7.Size = new Size(35, 15);
+            label7.TabIndex = 28;
+            label7.Text = "Aired";
+            // 
+            // txt_Aired
+            // 
+            txt_Aired.Location = new Point(173, 208);
+            txt_Aired.Name = "txt_Aired";
+            txt_Aired.Size = new Size(100, 23);
+            txt_Aired.TabIndex = 29;
+            // 
             // UC_AddAnime
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(txt_Aired);
+            Controls.Add(label7);
             Controls.Add(btn_ImportAnime);
             Controls.Add(btn_AnimeImage);
             Controls.Add(label6);
@@ -220,5 +241,7 @@
         private TextBox txt_Title;
         private Label label2;
         private Label label1;
+        private Label label7;
+        private TextBox txt_Aired;
     }
 }

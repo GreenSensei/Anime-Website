@@ -12,7 +12,6 @@ namespace Data_Access_Layer
     {
         private readonly string _connectionString;
 
-
         public UserRepository(string connectionString)
         {
             _connectionString = connectionString;

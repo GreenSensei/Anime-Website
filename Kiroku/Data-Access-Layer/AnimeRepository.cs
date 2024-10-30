@@ -95,6 +95,31 @@ namespace Data_Access_Layer
             return animes;
         }
 
+        public void SaveAnime(Anime anime)
+        {
+            string query = @"
+    INSERT INTO dbo.Animes (Title, Description, Episodes, Status, Aired, Demographic, Image)
+    VALUES (@Title, @Description, @Episodes, @Status, @Aired, @Demographic, @Image)";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Title", anime.Title);
+                    command.Parameters.AddWithValue("@Description", anime.Description);
+                    command.Parameters.AddWithValue("@Episodes", anime.Episodes);
+                    command.Parameters.AddWithValue("@Status", anime.Status);
+                    command.Parameters.AddWithValue("@Aired", anime.Aired);
+                    command.Parameters.AddWithValue("@Demographic", anime.Demographic);
+                    command.Parameters.AddWithValue("@Image", anime.Image); // Path to the saved image
+
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
         public Anime GetAnimeById(int id)
         {
             Anime anime = null;

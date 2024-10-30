@@ -27,5 +27,10 @@ namespace Logic_Layer_Service
         {
             return _animeRepository.GetAnimeById(id);
         }
+
+        public void SaveAnime(Anime anime)
+        {
+            _animeRepository.SaveAnime(anime);
+        }
     }
 }
