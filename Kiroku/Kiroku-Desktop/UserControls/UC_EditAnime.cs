@@ -8,11 +8,11 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Kiroku_Desktop
+namespace Kiroku_Desktop.UserControls
 {
-    public partial class ManageContent : Form
+    public partial class UC_EditAnime : UserControl
     {
-        public ManageContent()
+        public UC_EditAnime()
         {
             InitializeComponent();
         }
