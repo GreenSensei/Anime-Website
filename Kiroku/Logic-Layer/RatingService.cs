@@ -10,11 +10,11 @@ namespace Logic_Layer
 {
     public class RatingService
     {
-        private readonly RatingRepository _ratingRepository;
+        private readonly IRatingRepository _ratingRepository;
 
-        public RatingService(string connectionString)
+        public RatingService(IRatingRepository ratingRepository)
         {
-            _ratingRepository = new RatingRepository(connectionString);
+            _ratingRepository = ratingRepository;
         }
 
         public void AddOrUpdateRating(Rating rating)

@@ -9,9 +9,9 @@ namespace Kiroku.Pages
 {
     public class LoginModel : PageModel
     {
-        private readonly UserRepository _userRepository;
+        private readonly IUserRepository _userRepository;
 
-        public LoginModel(UserRepository userRepository)
+        public LoginModel(IUserRepository userRepository)
         {
             _userRepository = userRepository;
         }

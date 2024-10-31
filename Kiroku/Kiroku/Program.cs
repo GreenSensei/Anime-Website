@@ -5,53 +5,24 @@ using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register repositories
-builder.Services.AddScoped<AnimeRepository>(provider =>
-{
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-    return new AnimeRepository(connectionString);
-});
+// Get connection string
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
-builder.Services.AddScoped<UserRepository>(provider =>
+// Register repository interfaces and implementations
+builder.Services.AddScoped<IAnimeRepository>(provider => new AnimeRepository(connectionString));
+builder.Services.AddScoped<IUserRepository>(provider => new UserRepository(connectionString));
+builder.Services.AddScoped<ICommentRepository>(provider =>
 {
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-    return new UserRepository(connectionString);
+    var userRepository = provider.GetRequiredService<IUserRepository>();
+    var animeRepository = provider.GetRequiredService<IAnimeRepository>();
+    return new CommentRepository(connectionString, userRepository, animeRepository);
 });
+builder.Services.AddScoped<IRatingRepository>(provider => new RatingRepository(connectionString));
 
-builder.Services.AddScoped<CommentRepository>(provider =>
-{
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-    var animeRepository = provider.GetRequiredService<AnimeRepository>();
-    var userRepository = provider.GetRequiredService<UserRepository>();
-
-    return new CommentRepository(connectionString, animeRepository, userRepository);
-});
-
-// Register services
-builder.Services.AddScoped<AnimeService>(provider =>
-{
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-    return new AnimeService(connectionString);
-});
-
-builder.Services.AddScoped<CommentService>(provider =>
-{
-    var commentRepository = provider.GetRequiredService<CommentRepository>();
-    return new CommentService(commentRepository);
-});
-
-// Register UserService
-builder.Services.AddScoped<UserService>(provider =>
-{
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-    return new UserService(connectionString);
-});
-
-builder.Services.AddScoped<RatingService>(provider =>
-{
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-    return new RatingService(connectionString);
-});
+builder.Services.AddScoped<AnimeService>();
+builder.Services.AddScoped<CommentService>();
+builder.Services.AddScoped<RatingService>();
+builder.Services.AddScoped<UserService>();
 
 // Configure authentication and authorization
 builder.Services.AddAuthentication("Cookies")
@@ -75,6 +46,8 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseAuthentication(); // Add authentication middleware
 app.UseAuthorization();
+
 app.MapRazorPages();
 app.Run();

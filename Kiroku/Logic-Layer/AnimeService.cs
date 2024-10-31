@@ -6,11 +6,11 @@ namespace Logic_Layer_Service
 {
     public class AnimeService
     {
-        private readonly AnimeRepository _animeRepository;
+        private readonly IAnimeRepository _animeRepository;
 
-        public AnimeService(string connectionString)
+        public AnimeService(IAnimeRepository animeRepository)
         {
-            _animeRepository = new AnimeRepository(connectionString);
+            _animeRepository = animeRepository;
         }
 
         public List<Anime> GetTopAnimeRecommendations()

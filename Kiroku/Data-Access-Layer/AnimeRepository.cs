@@ -9,7 +9,7 @@ using Microsoft.Data.SqlClient;
 
 namespace Data_Access_Layer
 {
-    public class AnimeRepository
+    public class AnimeRepository : IAnimeRepository
     {
         private readonly string _connectionString;
 

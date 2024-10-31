@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Data_Access_Layer
 {
-    public class RatingRepository
+    public class RatingRepository : IRatingRepository
     {
         private readonly string _connectionString;
 

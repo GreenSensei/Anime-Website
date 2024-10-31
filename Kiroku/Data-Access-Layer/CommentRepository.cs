@@ -1,24 +1,20 @@
 ﻿using Logic_Layer_Entity;
 using Microsoft.Data.SqlClient;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Data_Access_Layer
 {
-    public class CommentRepository
+    public class CommentRepository : ICommentRepository
     {
         private readonly string _connectionString;
-        private readonly AnimeRepository _animeRepository;
-        private readonly UserRepository _userRepository;
+        private readonly IUserRepository _userRepository;
+        private readonly IAnimeRepository _animeRepository;
 
-        public CommentRepository(string connectionString, AnimeRepository animeRepository, UserRepository userRepository)
+        public CommentRepository(string connectionString, IUserRepository userRepository, IAnimeRepository animeRepository)
         {
             _connectionString = connectionString;
-            _animeRepository = animeRepository;
             _userRepository = userRepository;
+            _animeRepository = animeRepository;
         }
 
         public void AddComment(Comment comment)
@@ -120,6 +116,7 @@ namespace Data_Access_Layer
             string commentText = reader.GetString(3);
             DateTime createdAt = reader.GetDateTime(4);
 
+            // Use instances _userRepository and _animeRepository to fetch User and Anime objects
             User user = _userRepository.GetUserById(userId);
             Anime anime = _animeRepository.GetAnimeById(animeId);
 

@@ -10,10 +10,11 @@ namespace Logic_Layer
 {
     public class UserService
     {
-        private readonly UserRepository _userRepository;
-        public UserService(string connectionString)
+        private readonly IUserRepository _userRepository;
+
+        public UserService(IUserRepository userRepository)
         {
-            _userRepository = new UserRepository(connectionString);
+            _userRepository = userRepository;
         }
 
         public bool CreateUser(User user)

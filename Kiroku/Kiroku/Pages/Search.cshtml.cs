@@ -12,10 +12,9 @@ namespace Kiroku.Pages
     {
         private readonly AnimeService _animeService;
 
-        public SearchModel(IConfiguration configuration)
+        public SearchModel(AnimeService animeService)
         {
-            string connectionString = configuration.GetConnectionString("DefaultConnection");
-            _animeService = new AnimeService(connectionString);
+            _animeService = animeService;
         }
 
         public List<Anime> SearchResults { get; set; }
