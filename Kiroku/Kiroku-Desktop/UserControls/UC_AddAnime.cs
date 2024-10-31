@@ -19,7 +19,7 @@ namespace Kiroku_Desktop.UserControls
             InitializeComponent();
         }
 
-        private readonly string _connectionString = "Server=mssqlstud.fhict.local;Database=dbi514734;User Id=dbi514734;Password=Kab4gDrXFM;";
+        private readonly string _connectionString = "Server=mssqlstud.fhict.local;Database=dbi526769;User Id=dbi526769;Password=Kab4gDrXFM;TrustServerCertificate=True;";
 
         private void btn_AnimeImage_Click(object sender, EventArgs e)
         {
@@ -72,25 +72,21 @@ namespace Kiroku_Desktop.UserControls
 
             try
             {
-                // Save image to the specified folder and get the new path
                 string savedImagePath = SaveImage(imageLocation, animeTitle);
 
-                // Create an instance of AnimeService with the necessary connection string
                 AnimeService animeService = new AnimeService(_connectionString);
 
-                // Create a new Anime object
                 var anime = new Anime(
-                            id: 0,  // You can set this to 0 or a default value, as it's auto-incremented
+                            id: 0,
                             title: animeTitle,
                             description: description,
                             episodes: episodes,
                             status: status,
                             aired: aired,
                             demographic: demographic,
-                            image: savedImagePath // Path to the saved image
+                            image: savedImagePath
                         );
 
-                // Call the SaveAnime method from the service
                 animeService.SaveAnime(anime);
 
                 MessageBox.Show("Anime and image imported successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -108,7 +104,8 @@ namespace Kiroku_Desktop.UserControls
             string destinationPath = Path.Combine(wwwrootPath, $"{animeName}{extension}");
 
             File.Copy(sourceImagePath, destinationPath, true);
-            return destinationPath; // Return the path to the saved image
+
+            return $"img/{animeName}{extension}";
         }
     }
 }
