@@ -14,12 +14,13 @@ namespace Kiroku_Desktop.UserControls
 {
     public partial class UC_AddAnime : UserControl
     {
-        public UC_AddAnime()
+        private readonly AnimeService _animeService;
+
+        public UC_AddAnime(AnimeService animeService)
         {
             InitializeComponent();
+            _animeService = animeService;
         }
-
-        private readonly string _connectionString = "Server=mssqlstud.fhict.local;Database=dbi526769;User Id=dbi526769;Password=Kab4gDrXFM;TrustServerCertificate=True;";
 
         private void btn_AnimeImage_Click(object sender, EventArgs e)
         {
@@ -74,8 +75,6 @@ namespace Kiroku_Desktop.UserControls
             {
                 string savedImagePath = SaveImage(imageLocation, animeTitle);
 
-                AnimeService animeService = new AnimeService(_connectionString);
-
                 var anime = new Anime(
                             id: 0,
                             title: animeTitle,
@@ -87,7 +86,7 @@ namespace Kiroku_Desktop.UserControls
                             image: savedImagePath
                         );
 
-                animeService.SaveAnime(anime);
+                _animeService.SaveAnime(anime);
 
                 MessageBox.Show("Anime and image imported successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -106,6 +105,17 @@ namespace Kiroku_Desktop.UserControls
             File.Copy(sourceImagePath, destinationPath, true);
 
             return $"img/{animeName}{extension}";
+        }
+
+        private void ClearFormFields()
+        {
+            txt_Title.Text = string.Empty;
+            txt_Description.Text = string.Empty;
+            combo_Status.SelectedIndex = -1;
+            txt_Aired.Text = string.Empty;
+            combo_Demographic.SelectedIndex = -1;
+            numeric_Episodes.Value = 0;
+            pic_Anime.ImageLocation = null;
         }
     }
 }

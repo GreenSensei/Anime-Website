@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Logic_Layer_Service;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,19 +13,26 @@ namespace Kiroku_Desktop.UserControls
 {
     public partial class UC_Anime : UserControl
     {
-        public UC_Anime()
+        private readonly IServiceProvider _serviceProvider;
+
+        public UC_Anime(IServiceProvider serviceProvider)
         {
             InitializeComponent();
+            _serviceProvider = serviceProvider;
         }
+
         private void addUserControl(UserControl userControl)
         {
             panelContainer.Controls.Clear();
             panelContainer.Controls.Add(userControl);
             userControl.BringToFront();
         }
+
         private void btn_AddAnime_Click(object sender, EventArgs e)
         {
-            UC_AddAnime uc = new UC_AddAnime();
+            var animeService = (AnimeService)_serviceProvider.GetService(typeof(AnimeService));
+
+            UC_AddAnime uc = new UC_AddAnime(animeService);
             addUserControl(uc);
         }
 

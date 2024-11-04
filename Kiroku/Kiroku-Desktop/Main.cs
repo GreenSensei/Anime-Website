@@ -1,20 +1,18 @@
 ﻿using Kiroku_Desktop.UserControls;
+using Logic_Layer_Service;
+using Microsoft.Extensions.DependencyInjection;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Kiroku_Desktop
 {
     public partial class Main : Form
     {
-        public Main()
+        private readonly IServiceProvider _serviceProvider;
+
+        public Main(IServiceProvider serviceProvider)
         {
+            _serviceProvider = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
             InitializeComponent();
         }
 
@@ -27,7 +25,7 @@ namespace Kiroku_Desktop
 
         private void btn_RouteAnime_Click(object sender, EventArgs e)
         {
-            UC_Anime uc = new UC_Anime();
+            UC_Anime uc = new UC_Anime(_serviceProvider);
             addUserControl(uc);
         }
     }
