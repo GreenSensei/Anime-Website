@@ -32,5 +32,16 @@ namespace Logic_Layer_Service
         {
             _animeRepository.SaveAnime(anime);
         }
+
+        public void ArchiveAnime(int animeId)
+        {
+            _animeRepository.ArchiveAnime(animeId);
+        }
+
+
+        public List<Anime> GetAllAnime()
+        {
+            return _animeRepository.GetAllAnime();
+        }
     }
 }

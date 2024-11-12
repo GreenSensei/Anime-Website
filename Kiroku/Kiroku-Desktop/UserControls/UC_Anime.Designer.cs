@@ -33,7 +33,11 @@
             btn_ArchiveAnime = new Button();
             panel1 = new Panel();
             panelContainer = new Panel();
+            richTextBox_Anime = new RichTextBox();
+            btn_SelectAnime = new Button();
+            listBox_Anime = new ListBox();
             panel1.SuspendLayout();
+            panelContainer.SuspendLayout();
             SuspendLayout();
             // 
             // btn_AddAnime
@@ -76,6 +80,7 @@
             btn_ArchiveAnime.TabIndex = 5;
             btn_ArchiveAnime.Text = "Archive Anime";
             btn_ArchiveAnime.UseVisualStyleBackColor = false;
+            btn_ArchiveAnime.Click += btn_ArchiveAnime_Click;
             // 
             // panel1
             // 
@@ -90,11 +95,47 @@
             // 
             // panelContainer
             // 
+            panelContainer.Controls.Add(richTextBox_Anime);
+            panelContainer.Controls.Add(btn_SelectAnime);
+            panelContainer.Controls.Add(listBox_Anime);
             panelContainer.Dock = DockStyle.Fill;
             panelContainer.Location = new Point(0, 0);
             panelContainer.Name = "panelContainer";
             panelContainer.Size = new Size(636, 423);
             panelContainer.TabIndex = 7;
+            // 
+            // richTextBox_Anime
+            // 
+            richTextBox_Anime.Location = new Point(312, 30);
+            richTextBox_Anime.Name = "richTextBox_Anime";
+            richTextBox_Anime.Size = new Size(244, 317);
+            richTextBox_Anime.TabIndex = 7;
+            richTextBox_Anime.Text = "";
+            richTextBox_Anime.TextChanged += richTextBox_Anime_TextChanged;
+            // 
+            // btn_SelectAnime
+            // 
+            btn_SelectAnime.BackColor = Color.FromArgb(192, 192, 255);
+            btn_SelectAnime.Cursor = Cursors.Hand;
+            btn_SelectAnime.FlatStyle = FlatStyle.Flat;
+            btn_SelectAnime.Font = new Font("Microsoft Sans Serif", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_SelectAnime.Location = new Point(40, 363);
+            btn_SelectAnime.Name = "btn_SelectAnime";
+            btn_SelectAnime.Size = new Size(161, 37);
+            btn_SelectAnime.TabIndex = 6;
+            btn_SelectAnime.Text = "Select";
+            btn_SelectAnime.UseVisualStyleBackColor = false;
+            btn_SelectAnime.Click += btn_SelectAnime_Click;
+            // 
+            // listBox_Anime
+            // 
+            listBox_Anime.FormattingEnabled = true;
+            listBox_Anime.ItemHeight = 15;
+            listBox_Anime.Location = new Point(26, 28);
+            listBox_Anime.Name = "listBox_Anime";
+            listBox_Anime.Size = new Size(191, 319);
+            listBox_Anime.TabIndex = 0;
+            listBox_Anime.SelectedIndexChanged += listBox_Anime_SelectedIndexChanged;
             // 
             // UC_Anime
             // 
@@ -105,6 +146,7 @@
             Name = "UC_Anime";
             Size = new Size(845, 423);
             panel1.ResumeLayout(false);
+            panelContainer.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -115,5 +157,8 @@
         private Button btn_ArchiveAnime;
         private Panel panel1;
         private Panel panelContainer;
+        private Button btn_SelectAnime;
+        private ListBox listBox_Anime;
+        private RichTextBox richTextBox_Anime;
     }
 }

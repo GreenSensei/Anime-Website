@@ -13,7 +13,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Data-Access-Layer", "Data-A
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Utilities", "Utilities\Utilities.csproj", "{B0A61F06-E086-4517-9097-E4328455FFF3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kiroku-Desktop", "Kiroku-Desktop\Kiroku-Desktop.csproj", "{C882FDE5-52CF-430E-9485-2678140544FB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Kiroku-Desktop", "Kiroku-Desktop\Kiroku-Desktop.csproj", "{C882FDE5-52CF-430E-9485-2678140544FB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestProject", "TestProject\TestProject.csproj", "{667A76B1-B146-4830-A015-2912B314339B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +47,10 @@ Global
 		{C882FDE5-52CF-430E-9485-2678140544FB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C882FDE5-52CF-430E-9485-2678140544FB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C882FDE5-52CF-430E-9485-2678140544FB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{667A76B1-B146-4830-A015-2912B314339B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{667A76B1-B146-4830-A015-2912B314339B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{667A76B1-B146-4830-A015-2912B314339B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{667A76B1-B146-4830-A015-2912B314339B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

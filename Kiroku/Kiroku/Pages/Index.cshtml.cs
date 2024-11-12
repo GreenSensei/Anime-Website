@@ -18,7 +18,7 @@ namespace Kiroku.Pages
         }
 
         public void OnGet()
-        {
+        { 
             AnimeRecommendations = _animeService.GetTopAnimeRecommendations();
         }
     }

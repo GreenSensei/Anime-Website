@@ -13,5 +13,7 @@ namespace Data_Access_Layer
         Task<List<Anime>> SearchAnimesAsync(string searchTerm);
         Anime GetAnimeById(int id);
         void SaveAnime(Anime anime);
+        List<Anime> GetAllAnime();
+        void ArchiveAnime(int id);
     }
 }
