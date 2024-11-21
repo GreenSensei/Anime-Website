@@ -57,7 +57,6 @@ namespace Kiroku_Desktop.UserControls
             if (animeService != null)
             {
                 _allAnime = animeService.GetAllAnime();
-
                 listBox_Anime.Items.Clear();
 
                 foreach (var anime in _allAnime)
@@ -122,17 +121,12 @@ namespace Kiroku_Desktop.UserControls
 
                 if (selectedAnime != null)
                 {
-                    // Retrieve the AnimeService from the service provider
                     var animeService = (AnimeService)_serviceProvider.GetService(typeof(AnimeService));
 
                     if (animeService != null)
                     {
-                        // Archive the selected anime
                         animeService.ArchiveAnime(selectedAnime.ID);
-
                         MessageBox.Show($"{selectedAnime.Title} has been archived.");
-
-                        // Reload the anime list to reflect changes
                         LoadAnimeList();
                     }
                     else
