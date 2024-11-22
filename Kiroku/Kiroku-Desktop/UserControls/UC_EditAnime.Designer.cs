@@ -56,8 +56,9 @@
             btn_EditAnime.Name = "btn_EditAnime";
             btn_EditAnime.Size = new Size(161, 37);
             btn_EditAnime.TabIndex = 27;
-            btn_EditAnime.Text = "Edit Anime";
+            btn_EditAnime.Text = "Save Changes";
             btn_EditAnime.UseVisualStyleBackColor = false;
+            btn_EditAnime.Click += btn_EditAnime_Click;
             // 
             // btn_EditAnimeImage
             // 
@@ -128,6 +129,7 @@
             // numeric_EditEpisodes
             // 
             numeric_EditEpisodes.Location = new Point(173, 133);
+            numeric_EditEpisodes.Maximum = new decimal(new int[] { 9999, 0, 0, 0 });
             numeric_EditEpisodes.Name = "numeric_EditEpisodes";
             numeric_EditEpisodes.Size = new Size(120, 23);
             numeric_EditEpisodes.TabIndex = 19;

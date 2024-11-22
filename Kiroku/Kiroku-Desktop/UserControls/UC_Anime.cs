@@ -46,8 +46,34 @@ namespace Kiroku_Desktop.UserControls
 
         private void btn_EditAnime_Click(object sender, EventArgs e)
         {
-            UC_EditAnime uc = new UC_EditAnime();
-            addUserControl(uc);
+            if (listBox_Anime.SelectedItem != null)
+            {
+                string selectedAnimeTitle = listBox_Anime.SelectedItem.ToString();
+                var selectedAnime = _allAnime.FirstOrDefault(a => a.Title == selectedAnimeTitle);
+
+                if (selectedAnime != null)
+                {
+                    var animeService = (AnimeService)_serviceProvider.GetService(typeof(AnimeService));
+
+                    if (animeService != null)
+                    {
+                        var editAnimeControl = new UC_EditAnime(animeService, selectedAnime);
+                        addUserControl(editAnimeControl);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Error: Unable to load the anime service.");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Error: Could not retrieve anime details.");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please select an anime to edit.");
+            }
         }
 
         private void LoadAnimeList()

@@ -213,5 +213,36 @@ namespace Data_Access_Layer
                 }
             }
         }
+
+        public void UpdateAnime(Anime anime)
+        {
+            string query = @"
+                UPDATE dbo.Animes
+                SET 
+                Title = @Title,
+                Description = @Description,
+                Episodes = @Episodes,
+                Status = @Status,
+                Demographic = @Demographic
+                WHERE ID = @ID";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@ID", anime.ID);
+                    command.Parameters.AddWithValue("@Title", anime.Title);
+                    command.Parameters.AddWithValue("@Description", anime.Description);
+                    command.Parameters.AddWithValue("@Episodes", anime.Episodes);
+                    command.Parameters.AddWithValue("@Status", anime.Status);
+                    command.Parameters.AddWithValue("@Demographic", anime.Demographic);
+
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
     }
 }

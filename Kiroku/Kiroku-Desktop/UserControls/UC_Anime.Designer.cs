@@ -34,7 +34,6 @@
             panel1 = new Panel();
             panelContainer = new Panel();
             richTextBox_Anime = new RichTextBox();
-            btn_SelectAnime = new Button();
             listBox_Anime = new ListBox();
             panel1.SuspendLayout();
             panelContainer.SuspendLayout();
@@ -74,7 +73,7 @@
             btn_ArchiveAnime.Cursor = Cursors.Hand;
             btn_ArchiveAnime.FlatStyle = FlatStyle.Flat;
             btn_ArchiveAnime.Font = new Font("Microsoft Sans Serif", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_ArchiveAnime.Location = new Point(31, 142);
+            btn_ArchiveAnime.Location = new Point(56, 363);
             btn_ArchiveAnime.Name = "btn_ArchiveAnime";
             btn_ArchiveAnime.Size = new Size(161, 37);
             btn_ArchiveAnime.TabIndex = 5;
@@ -86,7 +85,6 @@
             // 
             panel1.Controls.Add(btn_AddAnime);
             panel1.Controls.Add(btn_EditAnime);
-            panel1.Controls.Add(btn_ArchiveAnime);
             panel1.Dock = DockStyle.Right;
             panel1.Location = new Point(636, 0);
             panel1.Name = "panel1";
@@ -96,7 +94,7 @@
             // panelContainer
             // 
             panelContainer.Controls.Add(richTextBox_Anime);
-            panelContainer.Controls.Add(btn_SelectAnime);
+            panelContainer.Controls.Add(btn_ArchiveAnime);
             panelContainer.Controls.Add(listBox_Anime);
             panelContainer.Dock = DockStyle.Fill;
             panelContainer.Location = new Point(0, 0);
@@ -106,26 +104,12 @@
             // 
             // richTextBox_Anime
             // 
-            richTextBox_Anime.Location = new Point(312, 30);
+            richTextBox_Anime.Location = new Point(309, 30);
             richTextBox_Anime.Name = "richTextBox_Anime";
-            richTextBox_Anime.Size = new Size(244, 317);
+            richTextBox_Anime.Size = new Size(253, 317);
             richTextBox_Anime.TabIndex = 7;
             richTextBox_Anime.Text = "";
             richTextBox_Anime.TextChanged += richTextBox_Anime_TextChanged;
-            // 
-            // btn_SelectAnime
-            // 
-            btn_SelectAnime.BackColor = Color.FromArgb(192, 192, 255);
-            btn_SelectAnime.Cursor = Cursors.Hand;
-            btn_SelectAnime.FlatStyle = FlatStyle.Flat;
-            btn_SelectAnime.Font = new Font("Microsoft Sans Serif", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_SelectAnime.Location = new Point(40, 363);
-            btn_SelectAnime.Name = "btn_SelectAnime";
-            btn_SelectAnime.Size = new Size(161, 37);
-            btn_SelectAnime.TabIndex = 6;
-            btn_SelectAnime.Text = "Select";
-            btn_SelectAnime.UseVisualStyleBackColor = false;
-            btn_SelectAnime.Click += btn_SelectAnime_Click;
             // 
             // listBox_Anime
             // 
@@ -133,7 +117,7 @@
             listBox_Anime.ItemHeight = 15;
             listBox_Anime.Location = new Point(26, 28);
             listBox_Anime.Name = "listBox_Anime";
-            listBox_Anime.Size = new Size(191, 319);
+            listBox_Anime.Size = new Size(225, 319);
             listBox_Anime.TabIndex = 0;
             listBox_Anime.SelectedIndexChanged += listBox_Anime_SelectedIndexChanged;
             // 
@@ -157,7 +141,6 @@
         private Button btn_ArchiveAnime;
         private Panel panel1;
         private Panel panelContainer;
-        private Button btn_SelectAnime;
         private ListBox listBox_Anime;
         private RichTextBox richTextBox_Anime;
     }

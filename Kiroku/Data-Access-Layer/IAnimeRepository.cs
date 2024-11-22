@@ -15,5 +15,6 @@ namespace Data_Access_Layer
         void SaveAnime(Anime anime);
         List<Anime> GetAllAnime();
         void ArchiveAnime(int id);
+        void UpdateAnime(Anime anime);
     }
 }

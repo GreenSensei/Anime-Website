@@ -132,6 +132,7 @@
             // numeric_Episodes
             // 
             numeric_Episodes.Location = new Point(173, 133);
+            numeric_Episodes.Maximum = new decimal(new int[] { 9999, 0, 0, 0 });
             numeric_Episodes.Name = "numeric_Episodes";
             numeric_Episodes.Size = new Size(120, 23);
             numeric_Episodes.TabIndex = 19;

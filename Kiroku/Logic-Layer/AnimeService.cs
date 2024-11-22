@@ -38,10 +38,15 @@ namespace Logic_Layer_Service
             _animeRepository.ArchiveAnime(animeId);
         }
 
-
         public List<Anime> GetAllAnime()
         {
             return _animeRepository.GetAllAnime();
         }
+
+        public void UpdateAnime(Anime anime)
+        {
+            _animeRepository.UpdateAnime(anime);
+        }
+
     }
 }
