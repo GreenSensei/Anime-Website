@@ -23,6 +23,7 @@ builder.Services.AddScoped<AnimeService>();
 builder.Services.AddScoped<CommentService>();
 builder.Services.AddScoped<RatingService>();
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<RecommendationService>();
 
 // Configure authentication and authorization
 builder.Services.AddAuthentication("Cookies")
