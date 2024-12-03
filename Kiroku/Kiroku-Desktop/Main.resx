@@ -121,7 +121,7 @@
   <data name="btn_RouteUsers.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAH
-        SQAAB0kBI2GRRwAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAGmSURBVEhLtZa9
+        SAAAB0gB8SZzowAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAGmSURBVEhLtZa9
         SgNBFIUnRSBibR5DUiha2Vn5HDZpbO2iIJYWaukzpBBsLa31BUQRLHwBUdT1nNmZcPbmzhgUBz6Y3Hvu
         2d35TWiapgjaEOyACbgEzwn2GWNu6NVm/GAIfXAA3gEDNajhw/qu11wghBG4BWqyCKwZzfl1foQwBqW3
         fgEcGsK+p2HtuOMp5nzzkvkJGIh2kGJWR+gx+5JcwDEvDcs0iy3MiU6hV5yTLOSEqkDZUlOFOdFZJkkT
@@ -135,7 +135,7 @@
   <data name="btn_RouteComments.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAA
-        rgAAAK4B+ff3XQAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAC/SURBVEhL3dIx
+        rQAAAK0BVE7WMAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAC/SURBVEhL3dIx
         DgFRFIXhG9FpdBahsoGJwg6UlJS006tsSCk6EnagtgPVNPjvmOLl5d1JRi6ROcmXyA3nJC/kV+lhidzJ
         AtpZposLns7O0G4ZVYdv0G4ZBwdv2t3SgSO2DZ0Q95gDKzTNGnGPOeDFHKh7otRTWMyBuidKPYXFHPDS
         koEsOHjTbhmgqA6etFO7y8xxQ+qLn9CuGcwcEP/ojilcEg9cMYRbwoEd+nDNHg9s0NGDd/TvNXl//OuI
@@ -160,7 +160,7 @@
   <data name="panel_DisplayProfileIcon.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAyAAAADICAYAAAAQj4UaAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        EAAACxABrSO9dQAAM0pJREFUeF7t3eGW3baVpuG6//vppDNx7MysxJZVkqx0z5qoLcm+EktzPlahRFFv
+        DwAACw8BkvkDpQAAM0pJREFUeF7t3eGW3baVpuG6//vppDNx7MysxJZVkqx0z5qoLcm+EktzPlahRFFv
         HQDkBkjifD+eJQs6xAaOIK+9CyB59/nzZzMzMzMzsy6w0czMzMzMrAVsNDMzMzMzawEbzczMzMzMWsBG
         MzMzMzOzFrDRzMzMzMysBWw0MzMzMzNrARvNzMzMzMxawEYzMzMzM7MWsNHMzMzMzKwFbDQzMzMzM2sB
         G0d094//sK1e/q/PRT6+/gOvNzMzM9sZ5YnWFzaOiBagLfz8WEDo1xd/ufjPz3f3l/++/+vnu1fffb57

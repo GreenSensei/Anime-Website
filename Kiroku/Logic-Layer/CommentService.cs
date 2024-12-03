@@ -17,6 +17,11 @@ namespace Logic_Layer
             _commentRepository = commentRepository;
         }
 
+        public List<Comment> GetAllComments()
+        {
+            return _commentRepository.GetAllComments();
+        }
+
         public List<Comment> GetCommentsByAnime(int animeId)
         {
             return _commentRepository.GetCommentsByAnime(animeId);
@@ -25,6 +30,18 @@ namespace Logic_Layer
         public void AddComment(Comment comment)
         {
             _commentRepository.AddComment(comment);
+        }
+
+        public void ArchiveComment(int commentId)
+        {
+            try
+            {
+                _commentRepository.ArchiveComment(commentId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while archiving the comment.", ex);
+            }
         }
     }
 }

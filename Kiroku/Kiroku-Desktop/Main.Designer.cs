@@ -69,6 +69,7 @@
             btn_RouteUsers.Text = "Users";
             btn_RouteUsers.TextAlign = ContentAlignment.MiddleLeft;
             btn_RouteUsers.UseVisualStyleBackColor = false;
+            btn_RouteUsers.Click += btn_RouteUsers_Click;
             // 
             // btn_RouteComments
             // 
@@ -87,6 +88,7 @@
             btn_RouteComments.Text = "Comments";
             btn_RouteComments.TextAlign = ContentAlignment.MiddleLeft;
             btn_RouteComments.UseVisualStyleBackColor = false;
+            btn_RouteComments.Click += btn_RouteComments_Click;
             // 
             // btn_RouteAnime
             // 

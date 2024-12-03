@@ -9,9 +9,11 @@ namespace Data_Access_Layer
 {
     public interface ICommentRepository
     {
+        List<Comment> GetAllComments();
         void AddComment(Comment comment);
         List<Comment> GetCommentsByAnime(int animeId);
         void DeleteComment(int commentId);
         Comment GetCommentById(int commentId);
+        void ArchiveComment(int commentId);
     }
 }

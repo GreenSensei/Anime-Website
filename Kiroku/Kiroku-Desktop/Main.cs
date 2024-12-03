@@ -28,5 +28,17 @@ namespace Kiroku_Desktop
             UC_Anime uc = new UC_Anime(_serviceProvider);
             addUserControl(uc);
         }
+
+        private void btn_RouteComments_Click(object sender, EventArgs e)
+        {
+            UC_Comments uc = new UC_Comments(_serviceProvider);
+            addUserControl(uc);
+        }
+
+        private void btn_RouteUsers_Click(object sender, EventArgs e)
+        {
+            UC_Users uc = new UC_Users();
+            addUserControl(uc);
+        }
     }
 }
