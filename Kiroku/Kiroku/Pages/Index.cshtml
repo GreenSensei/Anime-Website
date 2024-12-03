@@ -68,19 +68,48 @@
                     <div class="recommendation-list" id="recommendation-home">
                         <div class="swiper-container swiper-container-initialized swiper-container-horizontal">
                             <div class="swiper-wrapper">
-                                @foreach (var anime in Model.AnimeRecommendations)
+                                @if (Model.AnimeRecommendations != null && Model.AnimeRecommendations.Any())
                                 {
-                                    <div class="swiper-slide item-qtip" data-id="@anime.ID">
-                                        <div class="item">
-                                            <div class="number">
-                                                <span>@((Model.AnimeRecommendations.IndexOf(anime) + 1).ToString().PadLeft(2, '0'))</span>
-                                                <div class="film-title dynamic-name">@anime.Title</div>
+                                    // Display recommendations for logged-in users
+                                    @foreach (var anime in Model.AnimeRecommendations)
+                                    {
+                                        <div class="swiper-slide item-qtip" data-id="@anime.ID">
+                                            <div class="item">
+                                                <div class="number">
+                                                    <span>@((Model.AnimeRecommendations.IndexOf(anime) + 1).ToString().PadLeft(2, '0'))</span>
+                                                    <div class="film-title dynamic-name">@anime.Title</div>
+                                                </div>
+                                                <a href="/anime/@anime.ID" class="film-poster">
+                                                    <img src="@anime.Image" class="film-poster-img" title="@anime.Title" alt="@anime.Title">
+                                                </a>
                                             </div>
-                                            <a href="/anime/@anime.ID" class="film-poster">
-                                                <img src="@anime.Image" class="film-poster-img" title="@anime.Title" alt="@anime.Title">
-                                            </a>
                                         </div>
-                                    </div>
+                                    }
+                                }
+                                else
+                                {
+                                    // Display top reviewed animes
+                                    @if (Model.TopReviewedAnimes != null && Model.TopReviewedAnimes.Any())
+                                    {
+                                        @foreach (var anime in Model.TopReviewedAnimes)
+                                        {
+                                            <div class="swiper-slide item-qtip" data-id="@anime.ID">
+                                                <div class="item">
+                                                    <div class="number">
+                                                        <span>@((Model.TopReviewedAnimes.IndexOf(anime) + 1).ToString().PadLeft(2, '0'))</span>
+                                                        <div class="film-title dynamic-name">@anime.Title</div>
+                                                    </div>
+                                                    <a href="/anime/@anime.ID" class="film-poster">
+                                                        <img src="@anime.Image" class="film-poster-img" title="@anime.Title" alt="@anime.Title">
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <p>No recommendations available at the moment.</p>
+                                    }
                                 }
                             </div>
                         </div>

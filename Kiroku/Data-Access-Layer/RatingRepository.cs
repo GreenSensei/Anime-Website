@@ -114,5 +114,120 @@ namespace Data_Access_Layer
 
             return averageRating;
         }
+
+        public List<Rating> GetRatingsByUser(int userId)
+        {
+            string query = "SELECT anime_id, rating_value, created_at FROM ratings WHERE user_id = @UserId";
+            var ratings = new List<Rating>();
+
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@UserId", userId);
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int animeId = reader.GetInt32(0);
+                            int ratingValue = reader.GetInt32(1);
+                            DateTime createdAt = reader.GetDateTime(2);
+
+                            var rating = new Rating(
+                                new User(userId),
+                                new Anime(animeId),
+                                ratingValue,
+                                createdAt
+                            );
+
+                            ratings.Add(rating);
+                        }
+                    }
+                }
+            }
+
+            return ratings;
+        }
+
+        public List<Rating> GetAllRatings()
+        {
+            string query = "SELECT user_id, anime_id, rating_value, created_at FROM ratings";
+            var ratings = new List<Rating>();
+
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int userId = reader.GetInt32(0);
+                            int animeId = reader.GetInt32(1);
+                            int ratingValue = reader.GetInt32(2);
+                            DateTime createdAt = reader.GetDateTime(3);
+
+                            var rating = new Rating(
+                                new User(userId),
+                                new Anime(animeId),
+                                ratingValue,
+                                createdAt
+                            );
+
+                            ratings.Add(rating);
+                        }
+                    }
+                }
+            }
+
+            return ratings;
+        }
+
+        public List<Rating> GetRatingsByUsers(List<int> userIds)
+        {
+            var ratings = new List<Rating>();
+
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                foreach (int userId in userIds)
+                {
+                    string query = "SELECT user_id, anime_id, rating_value, created_at FROM ratings WHERE user_id = @UserId";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserId", userId);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int animeId = reader.GetInt32(1);
+                                int ratingValue = reader.GetInt32(2);
+                                DateTime createdAt = reader.GetDateTime(3);
+
+                                var rating = new Rating(
+                                    new User(userId),
+                                    new Anime(animeId),
+                                    ratingValue,
+                                    createdAt
+                                );
+
+                                ratings.Add(rating);
+                            }
+                        }
+                    }
+                }
+            }
+
+            return ratings;
+        }
+
     }
 }
