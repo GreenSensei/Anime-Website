@@ -9,13 +9,14 @@ namespace Logic_Layer_Entity
 {
     public class Comment
     {
-        public Comment(int id, User user, Anime anime, string comment_text, DateTime created_at)
+        public Comment(int id, User user, Anime anime, string comment_text, DateTime created_at, bool isarchived)
         {
             ID = id;
             User = user;
             Anime = anime;
             Comment_Text = comment_text;
             Created_At = created_at;
+            IsArchived = isarchived;
         }
 
         private int _id;
@@ -23,11 +24,12 @@ namespace Logic_Layer_Entity
         private Anime _anime;
         private string _comment_text;
         private DateTime _created_at;
+        private bool _isarchived;
 
         public int ID
         {
             get { return _id; }
-            private set { _id = value; }
+            set { _id = value; }
         }
 
         public User User
@@ -52,6 +54,12 @@ namespace Logic_Layer_Entity
         {
             get { return _created_at; }
             set { _created_at = value;}
+        }
+
+        public bool IsArchived
+        {
+            get { return _isarchived; }
+            set { _isarchived = value;}
         }
     }
 }

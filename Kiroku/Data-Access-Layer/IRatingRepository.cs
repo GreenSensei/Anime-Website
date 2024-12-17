@@ -11,7 +11,7 @@ namespace Data_Access_Layer
     {
         void UpsertRating(Rating rating);
         Rating GetUserRating(int userId, int animeId);
-        decimal GetAverageRating(int animeId);
+        double GetAverageRating(int animeId);
         List<Rating> GetRatingsByUser(int userId);
         List<Rating> GetAllRatings();
         List<Rating> GetRatingsByUsers(List<int> userIds);

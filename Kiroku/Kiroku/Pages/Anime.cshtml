@@ -25,7 +25,7 @@
                         <h3>
                             @if (Model.AverageRating > 0)
                             {
-                                <span class="avarage-score"><span class="star-icon"><i class="fa fa-star"></i></span> <span class="score">@Model.AverageRating</span><span class="out-of"> / 5</span></span>
+                                <span class="avarage-score"><span class="star-icon"><i class="fa fa-star"></i></span> <span class="score">@($"{Model.AverageRating:0.0}")</span><span class="out-of"> / 5</span></span>
                             }
                             else
                             {

@@ -26,7 +26,7 @@ namespace Kiroku.Pages
 
         public Anime Anime { get; set; }
         public List<Comment> Comments { get; set; }
-        public decimal AverageRating { get; set; }
+        public double AverageRating { get; set; }
         public Rating UserRating { get; set; }
 
         public IActionResult OnGet(int id)
@@ -61,7 +61,7 @@ namespace Kiroku.Pages
                 int userId = GetUserIdFromClaims(User);
                 var user = new User(userId);
                 var anime = new Anime(animeId);
-                var comment = new Comment(0, user, anime, content, DateTime.Now);
+                var comment = new Comment(0, user, anime, content, DateTime.Now, false);
 
                 _commentService.AddComment(comment);
             }

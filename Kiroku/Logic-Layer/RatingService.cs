@@ -22,7 +22,7 @@ namespace Logic_Layer
             _ratingRepository.UpsertRating(rating);
         }
 
-        public decimal GetAverageRating(int animeId)
+        public double GetAverageRating(int animeId)
         {
             return _ratingRepository.GetAverageRating(animeId);
         }

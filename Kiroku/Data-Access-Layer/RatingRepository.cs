@@ -93,9 +93,9 @@ namespace Data_Access_Layer
             return null;
         }
 
-        public decimal GetAverageRating(int animeId)
+        public double GetAverageRating(int animeId)
         {
-            decimal averageRating = 0;
+            double averageRating = 0;
 
             using (var connection = new SqlConnection(_connectionString))
             {
@@ -108,7 +108,7 @@ namespace Data_Access_Layer
 
                 if (result != DBNull.Value)
                 {
-                    averageRating = Convert.ToDecimal(result);
+                    averageRating = Convert.ToDouble(result);
                 }
             }
 

@@ -165,11 +165,12 @@ namespace Data_Access_Layer
             int animeId = reader.GetInt32(2);
             string commentText = reader.GetString(3);
             DateTime createdAt = reader.GetDateTime(4);
+            bool isarchived = reader.GetBoolean(5);
 
             User user = _userRepository.GetUserById(userId);
             Anime anime = _animeRepository.GetAnimeById(animeId);
 
-            return new Comment(commentId, user, anime, commentText, createdAt);
+            return new Comment(commentId, user, anime, commentText, createdAt, isarchived);
         }
     }
 }
