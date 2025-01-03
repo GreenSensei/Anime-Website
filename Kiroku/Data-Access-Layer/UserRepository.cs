@@ -41,7 +41,8 @@ namespace Data_Access_Layer
                                     reader["Name"].ToString(),
                                     reader["Email"].ToString(),
                                     reader["Username"].ToString(),
-                                    reader["Password"].ToString()
+                                    reader["Password"].ToString(),
+                                    (bool)reader["IsArchived"]
                                 );
 
                                 if (!BCrypt.Net.BCrypt.Verify(password, user.Password))
@@ -61,7 +62,6 @@ namespace Data_Access_Layer
             return user;
         }
 
-
         public bool CreateUser(User user)
         {
             try
@@ -76,7 +76,7 @@ namespace Data_Access_Layer
                         cmd.Parameters.AddWithValue("@Name", user.Name);
                         cmd.Parameters.AddWithValue("@Email", user.Email);
                         cmd.Parameters.AddWithValue("@Username", user.Username);
-                        cmd.Parameters.AddWithValue("@Password", user.Password);
+                        cmd.Parameters.AddWithValue("@Password", BCrypt.Net.BCrypt.HashPassword(user.Password));
 
                         int rowsAffected = cmd.ExecuteNonQuery();
                         return rowsAffected > 0;
@@ -88,7 +88,6 @@ namespace Data_Access_Layer
                 throw ex;
             }
         }
-
 
         public User GetUserById(int id)
         {
@@ -112,7 +111,8 @@ namespace Data_Access_Layer
                                 name: reader.GetString(1),        // Name
                                 email: reader.GetString(2),       // Email
                                 username: reader.GetString(3),    // Username
-                                password: reader.GetString(4)     // Password (hashed)
+                                password: reader.GetString(4),     // Password (hashed)
+                                isArchived: (bool)reader["IsArchived"]
                             );
                         }
                     }
@@ -120,6 +120,95 @@ namespace Data_Access_Layer
             }
 
             return user;
+        }
+
+        public List<User> GetAllUsers()
+        {
+            var users = new List<User>();
+            string query = "SELECT * FROM dbo.Users";
+
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            var user = new User(
+                                id: reader.GetInt32(0),          // ID
+                                name: reader.GetString(1),       // Name
+                                email: reader.GetString(2),      // Email
+                                username: reader.GetString(3),   // Username
+                                password: reader.GetString(4),    // Password
+                                isArchived: (bool)reader["IsArchived"]
+
+                            );
+
+                            users.Add(user);
+                        }
+                    }
+                }
+            }
+
+            return users;
+        }
+
+        public List<User> SearchUsers(string searchTerm)
+        {
+            var users = new List<User>();
+            string query = @"
+        SELECT * FROM dbo.Users
+        WHERE Name LIKE @searchTerm OR
+              Email LIKE @searchTerm OR
+              Username LIKE @searchTerm";
+
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            var user = new User(
+                                id: reader.GetInt32(0),          // ID
+                                name: reader.GetString(1),       // Name
+                                email: reader.GetString(2),      // Email
+                                username: reader.GetString(3),   // Username
+                                password: reader.GetString(4),    // Password
+                                isArchived: (bool)reader["IsArchived"]
+                            );
+
+                            users.Add(user);
+                        }
+                    }
+                }
+            }
+
+            return users;
+        }
+
+        public void ArchiveUser(int userId)
+        {
+            string query = "UPDATE Users SET IsArchived = 1 WHERE ID = @id";
+
+            using (var connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (var command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@id", userId);
+                    command.ExecuteNonQuery();
+                }
+            }
         }
 
         public void UpdateUser(User user)

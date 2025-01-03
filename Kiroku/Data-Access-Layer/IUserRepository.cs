@@ -12,5 +12,8 @@ namespace Data_Access_Layer
         bool CreateUser(User user);
         User Login(string username, string password);
         User GetUserById(int id);
+        List<User> GetAllUsers();
+        List<User> SearchUsers(string searchTerm);
+        void ArchiveUser(int userId);
     }
 }

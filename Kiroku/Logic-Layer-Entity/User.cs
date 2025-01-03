@@ -8,13 +8,14 @@ namespace Logic_Layer_Entity
 {
     public class User
     {
-        public User(int id, string name, string email, string username, string password)
+        public User(int id, string name, string email, string username, string password, bool isArchived)
         {
             ID = id;
             Name = name;
             Email = email;
             Username = username;
             Password = password;
+            IsArchived = isArchived;
         }
 
         public User(int id)
@@ -32,6 +33,7 @@ namespace Logic_Layer_Entity
         private string _email;
         private string _username;
         private string _password;
+        private bool _isArchived;
 
         public int ID
         {
@@ -61,6 +63,12 @@ namespace Logic_Layer_Entity
         {
             get { return _password; }
             set { _password = value; }
+        }
+
+        public bool IsArchived
+        {
+            get { return _isArchived; }
+            set { _isArchived = value; }
         }
     }
 }

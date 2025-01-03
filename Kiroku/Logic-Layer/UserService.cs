@@ -47,5 +47,15 @@ namespace Logic_Layer
                 return null;
             }
         }
+
+        public List<User> GetAllUsers()
+        {
+            return _userRepository.GetAllUsers();
+        }
+
+        public void ArchiveUser(int userId)
+        {
+            _userRepository.ArchiveUser(userId);
+        }
     }
 }

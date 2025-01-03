@@ -22,6 +22,11 @@ namespace Logic_Layer
             return _commentRepository.GetAllComments();
         }
 
+        public int GetCommentCountByUserId(int userId)
+        {
+            return _commentRepository.GetCommentCountByUserId(userId);
+        }
+
         public List<Comment> GetCommentsByAnime(int animeId)
         {
             return _commentRepository.GetCommentsByAnime(animeId);

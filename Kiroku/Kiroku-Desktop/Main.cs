@@ -37,7 +37,7 @@ namespace Kiroku_Desktop
 
         private void btn_RouteUsers_Click(object sender, EventArgs e)
         {
-            UC_Users uc = new UC_Users();
+            UC_Users uc = new UC_Users(_serviceProvider);
             addUserControl(uc);
         }
     }

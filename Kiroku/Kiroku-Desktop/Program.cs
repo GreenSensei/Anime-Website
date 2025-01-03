@@ -31,11 +31,13 @@ namespace Kiroku_Desktop
             // Register services
             services.AddScoped<AnimeService>();
             services.AddScoped<CommentService>(); 
+            services.AddScoped<UserService>();
 
             // Register User Controls
             services.AddTransient<UC_AddAnime>();
             services.AddTransient<UC_EditAnime>();
             services.AddTransient<UC_Comments>();
+            services.AddTransient<UC_Users>();
 
             // Register the Main Form
             services.AddSingleton<Main>();

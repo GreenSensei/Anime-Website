@@ -15,5 +15,6 @@ namespace Data_Access_Layer
         void DeleteComment(int commentId);
         Comment GetCommentById(int commentId);
         void ArchiveComment(int commentId);
+        int GetCommentCountByUserId(int userId);
     }
 }

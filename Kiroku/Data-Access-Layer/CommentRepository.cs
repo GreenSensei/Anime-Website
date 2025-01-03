@@ -158,6 +158,23 @@ namespace Data_Access_Layer
             }
         }
 
+        public int GetCommentCountByUserId(int userId)
+        {
+            string query = "SELECT COUNT(*) FROM Comments WHERE user_id = @UserID";
+
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@UserID", userId);
+
+                    return (int)command.ExecuteScalar();
+                }
+            }
+        }
+
         private Comment MapReaderToComment(SqlDataReader reader)
         {
             int commentId = reader.GetInt32(0);
