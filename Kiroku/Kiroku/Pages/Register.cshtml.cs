@@ -55,14 +55,15 @@ namespace Kiroku.Pages
                 return Page();
             }
 
-            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(Password);
+            /*            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(Password);
+            */
 
             var newUser = new User
             {
                 Name = Name,
                 Username = Username,
                 Email = Email,
-                Password = hashedPassword
+                Password = Password
             };
 
             bool success = _userService.CreateUser(newUser);

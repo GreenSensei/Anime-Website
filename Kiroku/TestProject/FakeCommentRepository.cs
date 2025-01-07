@@ -73,5 +73,10 @@ namespace TestProject
                 throw new Exception("No comment found with the provided ID.");
             }
         }
+
+        public int GetCommentCountByUserId(int userId)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

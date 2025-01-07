@@ -1,4 +1,5 @@
 using Logic_Layer;
+using Logic_Layer.Strategies;
 using Logic_Layer_Entity;
 using Logic_Layer_Service;
 using Microsoft.AspNetCore.Mvc;
@@ -26,16 +27,31 @@ namespace Kiroku.Pages
             if (User.Identity.IsAuthenticated)
             {
                 var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
-
                 if (userIdClaim != null)
                 {
                     int userId = int.Parse(userIdClaim.Value);
+                    // Set the personalized strategy
+                    _recommendationService.GetStrategy("personalized");
+                    // Get personalized recommendations for the user
                     AnimeRecommendations = _recommendationService.GetRecommendationsForUser(userId) ?? new List<Anime>();
+
+                    // If no personalized recommendations are available, fall back to popularity-based
+                    if (!AnimeRecommendations.Any())
+                    {
+                        // Switch to popularity-based strategy
+                        _recommendationService.GetStrategy("popularity");
+                        // Get top anime based on popularity
+                        AnimeRecommendations = _recommendationService.GetRecommendationsForUser(0) ?? new List<Anime>();
+                    }
                 }
             }
             else
             {
-                TopReviewedAnimes = _animeService.GetTopAnimeRecommendations() ?? new List<Anime>();
+                // Set the popularity-based strategy
+                _recommendationService.GetStrategy("popularity");
+
+                // Get top anime based on popularity
+                TopReviewedAnimes = _recommendationService.GetRecommendationsForUser(0) ?? new List<Anime>();
             }
         }
     }

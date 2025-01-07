@@ -12,12 +12,11 @@ namespace TestProject
 
         public FakeUserRepository()
         {
-            // Initialize with some dummy data
             _users = new List<User>
             {
-                new User(1, "John Doe", "johndoe@example.com", "johndoe", BCrypt.Net.BCrypt.HashPassword("password123")),
-                new User(2, "Jane Smith", "janesmith@example.com", "janesmith", BCrypt.Net.BCrypt.HashPassword("mypassword")),
-                new User(3, "Alice Johnson", "alicej@example.com", "alicej", BCrypt.Net.BCrypt.HashPassword("securepass")),
+                new User(1, "John Doe", "johndoe@example.com", "johndoe", BCrypt.Net.BCrypt.HashPassword("password123"), false),
+                new User(2, "Jane Smith", "janesmith@example.com", "janesmith", BCrypt.Net.BCrypt.HashPassword("mypassword"), false),
+                new User(3, "Alice Johnson", "alicej@example.com", "alicej", BCrypt.Net.BCrypt.HashPassword("securepass"), false),
             };
         }
 
@@ -45,7 +44,7 @@ namespace TestProject
 
             // Assign a new unique ID and add the user to the list
             int newId = _users.Any() ? _users.Max(u => u.ID) + 1 : 1;
-            var newUser = new User(newId, user.Name, user.Email, user.Username, BCrypt.Net.BCrypt.HashPassword(user.Password));
+            var newUser = new User(newId, user.Name, user.Email, user.Username, BCrypt.Net.BCrypt.HashPassword(user.Password), false);
             _users.Add(newUser);
 
             return true;
@@ -68,7 +67,29 @@ namespace TestProject
                 existingUser.Name = user.Name;
                 existingUser.Email = user.Email;
                 existingUser.Username = user.Username;
-                // Note: Password updates, if needed, should be handled explicitly elsewhere.
+            }
+        }
+
+        public List<User> GetAllUsers()
+        {
+            return _users.ToList();
+        }
+
+
+        public List<User> SearchUsers(string searchTerm)
+        {
+            return _users.Where(u =>
+                u.Name.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                u.Username.Contains(searchTerm, StringComparison.OrdinalIgnoreCase) ||
+                u.Email.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+
+        public void ArchiveUser(int userId)
+        {
+            var user = _users.FirstOrDefault(u => u.ID == userId);
+            if (user != null)
+            {
+                user.IsArchived = true;
             }
         }
     }

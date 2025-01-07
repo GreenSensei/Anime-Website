@@ -64,30 +64,39 @@ namespace Data_Access_Layer
 
         public bool CreateUser(User user)
         {
-            try
+            using (SqlConnection conn = new SqlConnection(_connectionString))
             {
-                using (SqlConnection conn = new SqlConnection(_connectionString))
+                conn.Open();
+
+                // Check if the username already exists
+                string checkQuery = "SELECT COUNT(*) FROM Users WHERE Username = @Username";
+                using (SqlCommand checkCmd = new SqlCommand(checkQuery, conn))
                 {
-                    conn.Open();
-                    string query = "INSERT INTO Users (Name, Email, Username, Password) VALUES (@Name, @Email, @Username, @Password)";
-
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    checkCmd.Parameters.AddWithValue("@Username", user.Username);
+                    int count = (int)checkCmd.ExecuteScalar();
+                    if (count > 0)
                     {
-                        cmd.Parameters.AddWithValue("@Name", user.Name);
-                        cmd.Parameters.AddWithValue("@Email", user.Email);
-                        cmd.Parameters.AddWithValue("@Username", user.Username);
-                        cmd.Parameters.AddWithValue("@Password", BCrypt.Net.BCrypt.HashPassword(user.Password));
-
-                        int rowsAffected = cmd.ExecuteNonQuery();
-                        return rowsAffected > 0;
+                        // Username already exists
+                        return false;
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
+
+                // Proceed with user creation if username is unique
+                string query = "INSERT INTO Users (Name, Email, Username, Password, IsArchived) VALUES (@Name, @Email, @Username, @Password, @IsArchived)";
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@Name", user.Name);
+                    cmd.Parameters.AddWithValue("@Email", user.Email);
+                    cmd.Parameters.AddWithValue("@Username", user.Username);
+                    cmd.Parameters.AddWithValue("@Password", BCrypt.Net.BCrypt.HashPassword(user.Password));
+                    cmd.Parameters.AddWithValue("@IsArchived", false);
+
+                    int rowsAffected = cmd.ExecuteNonQuery();
+                    return rowsAffected > 0;
+                }
             }
         }
+
 
         public User GetUserById(int id)
         {

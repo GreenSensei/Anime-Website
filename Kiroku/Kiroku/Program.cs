@@ -2,6 +2,7 @@ using Logic_Layer_Service;
 using Data_Access_Layer;
 using Logic_Layer;
 using Microsoft.Extensions.DependencyInjection;
+using Logic_Layer.Strategies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,8 @@ builder.Services.AddScoped<AnimeService>();
 builder.Services.AddScoped<CommentService>();
 builder.Services.AddScoped<RatingService>();
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<RecommendationPersonalized>();
+builder.Services.AddScoped<RecommendationStrategyFactory>();
 builder.Services.AddScoped<RecommendationService>();
 
 // Configure authentication and authorization
