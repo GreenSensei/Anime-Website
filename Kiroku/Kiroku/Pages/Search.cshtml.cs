@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Logic_Layer_Entity;
 using Microsoft.Extensions.Configuration;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace Kiroku.Pages
 {
@@ -12,22 +11,32 @@ namespace Kiroku.Pages
     {
         private readonly AnimeService _animeService;
 
+        public List<Anime> SearchResults { get; set; }
+        public int CurrentPage { get; set; } = 1;
+        public int PageSize { get; set; } = 35;
+        public int TotalPages { get; set; }
+        public string CurrentSearchTerm { get; set; }
+
         public SearchModel(AnimeService animeService)
         {
             _animeService = animeService;
         }
 
-        public List<Anime> SearchResults { get; set; }
-
-        public async Task OnGetAsync(string keyword)
+        public void OnGet(string keyword, int? pageNumber)
         {
             if (!string.IsNullOrWhiteSpace(keyword))
             {
-                SearchResults = await _animeService.SearchAnimesAsync(keyword);
+                CurrentSearchTerm = keyword;
+                CurrentPage = pageNumber ?? 1;
+
+                var (results, totalCount) = _animeService.Search(keyword, CurrentPage, PageSize);
+                SearchResults = results;
+                TotalPages = (int)Math.Ceiling(totalCount / (double)PageSize);
             }
             else
             {
                 SearchResults = new List<Anime>();
+                TotalPages = 0;
             }
         }
     }

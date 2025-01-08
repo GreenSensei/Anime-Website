@@ -58,42 +58,58 @@ namespace Data_Access_Layer
             return animeList;
         }
 
-        public async Task<List<Anime>> SearchAnimesAsync(string searchTerm)
+        public (List<Anime>, int) SearchAnimes(string searchTerm, int pageNumber = 1, int pageSize = 35)
         {
             var animes = new List<Anime>();
-
-            var query = "SELECT * FROM dbo.Animes WHERE Title LIKE @searchTerm AND Archived = 0";
+            var totalCount = 0;
 
             using (var connection = new SqlConnection(_connectionString))
             {
-                await connection.OpenAsync();
+                connection.Open();
+
+                // Get total count first
+                var countQuery = "SELECT COUNT(*) FROM dbo.Animes WHERE Title LIKE @searchTerm AND Archived = 0";
+                using (var countCommand = new SqlCommand(countQuery, connection))
+                {
+                    countCommand.Parameters.AddWithValue("@searchTerm", "%" + searchTerm + "%");
+                    totalCount = Convert.ToInt32(countCommand.ExecuteScalar());
+                }
+
+                // Then get paginated results
+                var query = @"
+            SELECT * FROM dbo.Animes 
+            WHERE Title LIKE @searchTerm AND Archived = 0
+            ORDER BY ID
+            OFFSET @Offset ROWS 
+            FETCH NEXT @PageSize ROWS ONLY";
 
                 using (var command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@searchTerm", "%" + searchTerm + "%");
+                    command.Parameters.AddWithValue("@Offset", (pageNumber - 1) * pageSize);
+                    command.Parameters.AddWithValue("@PageSize", pageSize);
 
-                    using (var reader = await command.ExecuteReaderAsync())
+                    using (var reader = command.ExecuteReader())
                     {
-                        while (await reader.ReadAsync())
+                        while (reader.Read())
                         {
                             var anime = new Anime(
-                                id: reader.GetInt32(0),            // ID
-                                title: reader.GetString(1),        // Title
-                                description: reader.GetString(2),  // Description
-                                episodes: reader.GetInt32(3),      // Episodes
-                                status: reader.GetString(4),       // Status
-                                aired: reader.GetString(5),        // Aired
-                                demographic: reader.GetString(6),  // Demographic
-                                image: reader.GetString(7)         // Image
+                                id: reader.GetInt32(0),
+                                title: reader.GetString(1),
+                                description: reader.GetString(2),
+                                episodes: reader.GetInt32(3),
+                                status: reader.GetString(4),
+                                aired: reader.GetString(5),
+                                demographic: reader.GetString(6),
+                                image: reader.GetString(7)
                             );
-
                             animes.Add(anime);
                         }
                     }
                 }
             }
 
-            return animes;
+            return (animes, totalCount);
         }
 
         public void SaveAnime(Anime anime)

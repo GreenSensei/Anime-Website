@@ -10,7 +10,7 @@ namespace Data_Access_Layer
     public interface IAnimeRepository
     {
         List<Anime> GetTopAnimeRecommendations();
-        Task<List<Anime>> SearchAnimesAsync(string searchTerm);
+        (List<Anime>, int) SearchAnimes(string searchTerm, int pageNumber = 1, int pageSize = 35);
         Anime GetAnimeById(int id);
         void SaveAnime(Anime anime);
         List<Anime> GetAllAnime();

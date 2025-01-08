@@ -18,9 +18,12 @@ namespace Logic_Layer_Service
             return _animeRepository.GetTopAnimeRecommendations();
         }
 
-        public Task<List<Anime>> SearchAnimesAsync(string searchTerm)
+        public (List<Anime>, int) Search(string keyword, int pageNumber = 1, int pageSize = 35)
         {
-            return _animeRepository.SearchAnimesAsync(searchTerm);
+            if (string.IsNullOrWhiteSpace(keyword))
+                return (new List<Anime>(), 0);
+
+            return _animeRepository.SearchAnimes(keyword, pageNumber, pageSize);
         }
 
         public Anime GetAnimeById(int id)
