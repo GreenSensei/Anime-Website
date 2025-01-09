@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panelContainer = new Panel();
+            textBox_Anime = new TextBox();
             label8 = new Label();
             label7 = new Label();
             label6 = new Label();
@@ -47,6 +48,7 @@
             // 
             // panelContainer
             // 
+            panelContainer.Controls.Add(textBox_Anime);
             panelContainer.Controls.Add(label8);
             panelContainer.Controls.Add(label7);
             panelContainer.Controls.Add(label6);
@@ -62,11 +64,19 @@
             panelContainer.Size = new Size(845, 423);
             panelContainer.TabIndex = 8;
             // 
+            // textBox_Anime
+            // 
+            textBox_Anime.Location = new Point(26, 35);
+            textBox_Anime.Name = "textBox_Anime";
+            textBox_Anime.Size = new Size(202, 23);
+            textBox_Anime.TabIndex = 10;
+            textBox_Anime.TextChanged += textBox_Anime_TextChanged;
+            // 
             // label8
             // 
             label8.AutoSize = true;
             label8.ForeColor = Color.White;
-            label8.Location = new Point(359, 124);
+            label8.Location = new Point(357, 156);
             label8.Name = "label8";
             label8.Size = new Size(0, 15);
             label8.TabIndex = 9;
@@ -75,7 +85,7 @@
             // 
             label7.AutoSize = true;
             label7.ForeColor = Color.White;
-            label7.Location = new Point(279, 124);
+            label7.Location = new Point(277, 156);
             label7.Name = "label7";
             label7.Size = new Size(69, 15);
             label7.TabIndex = 8;
@@ -85,7 +95,7 @@
             // 
             label6.AutoSize = true;
             label6.ForeColor = Color.White;
-            label6.Location = new Point(359, 98);
+            label6.Location = new Point(357, 130);
             label6.Name = "label6";
             label6.Size = new Size(0, 15);
             label6.TabIndex = 7;
@@ -94,7 +104,7 @@
             // 
             label5.AutoSize = true;
             label5.ForeColor = Color.White;
-            label5.Location = new Point(279, 98);
+            label5.Location = new Point(277, 130);
             label5.Name = "label5";
             label5.Size = new Size(57, 15);
             label5.TabIndex = 6;
@@ -104,7 +114,7 @@
             // 
             label4.AutoSize = true;
             label4.ForeColor = Color.White;
-            label4.Location = new Point(362, 71);
+            label4.Location = new Point(360, 103);
             label4.Name = "label4";
             label4.Size = new Size(0, 15);
             label4.TabIndex = 5;
@@ -113,7 +123,7 @@
             // 
             label3.AutoSize = true;
             label3.ForeColor = Color.White;
-            label3.Location = new Point(359, 43);
+            label3.Location = new Point(357, 75);
             label3.Name = "label3";
             label3.Size = new Size(0, 15);
             label3.TabIndex = 4;
@@ -122,7 +132,7 @@
             // 
             label2.AutoSize = true;
             label2.ForeColor = Color.White;
-            label2.Location = new Point(279, 71);
+            label2.Location = new Point(277, 103);
             label2.Name = "label2";
             label2.Size = new Size(39, 15);
             label2.TabIndex = 3;
@@ -132,7 +142,7 @@
             // 
             label1.AutoSize = true;
             label1.ForeColor = Color.White;
-            label1.Location = new Point(279, 43);
+            label1.Location = new Point(277, 75);
             label1.Name = "label1";
             label1.Size = new Size(42, 15);
             label1.TabIndex = 2;
@@ -142,9 +152,9 @@
             // 
             listBox_User.FormattingEnabled = true;
             listBox_User.ItemHeight = 15;
-            listBox_User.Location = new Point(26, 30);
+            listBox_User.Location = new Point(26, 75);
             listBox_User.Name = "listBox_User";
-            listBox_User.Size = new Size(202, 349);
+            listBox_User.Size = new Size(202, 304);
             listBox_User.TabIndex = 1;
             listBox_User.SelectedIndexChanged += listBox_User_SelectedIndexChanged;
             // 
@@ -214,5 +224,6 @@
         private Label label7;
         private Label label6;
         private Label label5;
+        private TextBox textBox_Anime;
     }
 }

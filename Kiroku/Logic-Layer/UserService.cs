@@ -48,9 +48,9 @@ namespace Logic_Layer
             }
         }
 
-        public List<User> GetAllUsers()
+        public List<User> SearchUsers(string searchTerm)
         {
-            return _userRepository.GetAllUsers();
+            return _userRepository.SearchUsers(searchTerm);
         }
 
         public void ArchiveUser(int userId)

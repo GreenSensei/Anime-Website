@@ -97,7 +97,6 @@ namespace Data_Access_Layer
             }
         }
 
-
         public User GetUserById(int id)
         {
             User user = null;
@@ -131,48 +130,14 @@ namespace Data_Access_Layer
             return user;
         }
 
-        public List<User> GetAllUsers()
-        {
-            var users = new List<User>();
-            string query = "SELECT * FROM dbo.Users";
-
-            using (SqlConnection connection = new SqlConnection(_connectionString))
-            {
-                connection.Open();
-
-                using (SqlCommand command = new SqlCommand(query, connection))
-                {
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            var user = new User(
-                                id: reader.GetInt32(0),          // ID
-                                name: reader.GetString(1),       // Name
-                                email: reader.GetString(2),      // Email
-                                username: reader.GetString(3),   // Username
-                                password: reader.GetString(4),    // Password
-                                isArchived: (bool)reader["IsArchived"]
-
-                            );
-
-                            users.Add(user);
-                        }
-                    }
-                }
-            }
-
-            return users;
-        }
-
         public List<User> SearchUsers(string searchTerm)
         {
             var users = new List<User>();
             string query = @"
-        SELECT * FROM dbo.Users
-        WHERE Name LIKE @searchTerm OR
-              Email LIKE @searchTerm OR
-              Username LIKE @searchTerm";
+                SELECT * FROM dbo.Users
+                WHERE Name LIKE @searchTerm OR
+                Email LIKE @searchTerm OR
+                Username LIKE @searchTerm";
 
             using (SqlConnection connection = new SqlConnection(_connectionString))
             {
@@ -217,23 +182,6 @@ namespace Data_Access_Layer
                     command.Parameters.AddWithValue("@id", userId);
                     command.ExecuteNonQuery();
                 }
-            }
-        }
-
-        public void UpdateUser(User user)
-        {
-            string query = "UPDATE dbo.Users SET Name = @name, Email = @email, Username = @username WHERE ID = @id";
-
-            using (SqlConnection connection = new SqlConnection(_connectionString))
-            {
-                SqlCommand cmd = new SqlCommand(query, connection);
-                cmd.Parameters.AddWithValue("@name", user.Name);
-                cmd.Parameters.AddWithValue("@id", user.ID);
-                cmd.Parameters.AddWithValue("@email", user.Email);
-                cmd.Parameters.AddWithValue("@username", user.Username);
-
-                connection.Open();
-                cmd.ExecuteNonQuery();
             }
         }
     }

@@ -22,23 +22,30 @@ namespace Kiroku_Desktop.UserControls
 
         private void UC_Users_Load(object sender, EventArgs e)
         {
-            LoadUsers();
+            LoadUsers(); // Load all users initially
         }
 
-        private void LoadUsers()
+        private void LoadUsers(string searchTerm = null)
         {
             var userService = (UserService)_serviceProvider.GetService(typeof(UserService));
 
             if (userService != null)
             {
-                _users = userService.GetAllUsers();
+                listBox_User.Items.Clear(); // Clear the list before loading new data
 
-                listBox_User.Items.Clear();
-
-                foreach (var user in _users)
+                if (!string.IsNullOrWhiteSpace(searchTerm))
                 {
-                    string displayText = $"{user.Username}";
-                    listBox_User.Items.Add(displayText);
+                    _users = userService.SearchUsers(searchTerm); // Load filtered users
+
+                    foreach (var user in _users)
+                    {
+                        string displayText = $"{user.Username}";
+                        listBox_User.Items.Add(displayText);
+                    }
+                }
+                else
+                {
+                    _users = new List<User>(); // Clear the users list when searchTerm is empty
                 }
             }
             else
@@ -93,7 +100,6 @@ namespace Kiroku_Desktop.UserControls
             }
         }
 
-
         private void btn_ArchiveUser_Click(object sender, EventArgs e)
         {
             if (listBox_User.SelectedItem != null)
@@ -138,6 +144,19 @@ namespace Kiroku_Desktop.UserControls
             {
                 MessageBox.Show("Please select a user to archive.");
             }
+        }
+
+        private void btn_Search_Click(object sender, EventArgs e)
+        {
+            string searchTerm = textBox_Anime.Text.Trim(); // Retrieve the search term from the input box
+            LoadUsers(searchTerm); // Reload the user list based on the search term
+        }
+
+        private void textBox_Anime_TextChanged(object sender, EventArgs e)
+        {
+            // Optional: Perform live search as the user types
+            string searchTerm = textBox_Anime.Text.Trim();
+            LoadUsers(searchTerm);
         }
     }
 }
