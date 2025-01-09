@@ -91,5 +91,38 @@ namespace TestProject
                 existingAnime.Demographic = anime.Demographic;
             }
         }
+
+        public (List<Anime>, int) SearchAnimes(string searchTerm, int pageNumber = 1, int pageSize = 35)
+        {
+            // Filter the list based on the search term
+            var filteredAnimes = new List<Anime>();
+            foreach (var anime in _animes)
+            {
+                if (anime.Title.IndexOf(searchTerm, StringComparison.OrdinalIgnoreCase) >= 0)
+                {
+                    filteredAnimes.Add(anime);
+                }
+            }
+
+            // Calculate total count
+            var totalCount = filteredAnimes.Count;
+
+            // Apply pagination
+            var paginatedAnimes = new List<Anime>();
+            int startIndex = (pageNumber - 1) * pageSize;
+            int endIndex = startIndex + pageSize;
+
+            for (int i = startIndex; i < endIndex && i < totalCount; i++)
+            {
+                paginatedAnimes.Add(filteredAnimes[i]);
+            }
+
+            return (paginatedAnimes, totalCount);
+        }
+
+        public List<Anime> SearchAnimes(string searchTerm)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

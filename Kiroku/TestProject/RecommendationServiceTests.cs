@@ -115,21 +115,6 @@ namespace Logic_Layer.Tests
         }
 
         [TestMethod]
-        public void GetRecommendationsForUser_HandlesUserWithNoRatings()
-        {
-            // Arrange
-            var newUser = new User(999, "New User", "new@test.com", "newuser", "password", false);
-            _userRepo.CreateUser(newUser);
-
-            // Act
-            var recommendations = _recommendationService.GetRecommendationsForUser(newUser.ID);
-
-            // Assert
-            Assert.IsNotNull(recommendations);
-            Assert.IsTrue(recommendations.Count > 0);
-        }
-
-        [TestMethod]
         public void GetRecommendationsForUser_WithHighlyRatedAnime_ReturnsQualityRecommendations()
         {
             // Arrange

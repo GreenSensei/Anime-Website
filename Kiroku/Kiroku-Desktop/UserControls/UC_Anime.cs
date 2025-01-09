@@ -2,12 +2,7 @@
 using Logic_Layer_Service;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Kiroku_Desktop.UserControls
@@ -15,18 +10,12 @@ namespace Kiroku_Desktop.UserControls
     public partial class UC_Anime : UserControl
     {
         private readonly IServiceProvider _serviceProvider;
-        private List<Anime> _allAnime;
+        private List<Anime> _filteredAnime;
 
         public UC_Anime(IServiceProvider serviceProvider)
         {
             InitializeComponent();
             _serviceProvider = serviceProvider;
-            Load += Anime_Load;
-        }
-
-        private void Anime_Load(object sender, EventArgs e)
-        {
-            LoadAnimeList();
         }
 
         private void addUserControl(UserControl userControl)
@@ -40,8 +29,15 @@ namespace Kiroku_Desktop.UserControls
         {
             var animeService = (AnimeService)_serviceProvider.GetService(typeof(AnimeService));
 
-            UC_AddAnime uc = new UC_AddAnime(animeService);
-            addUserControl(uc);
+            if (animeService != null)
+            {
+                UC_AddAnime uc = new UC_AddAnime(animeService);
+                addUserControl(uc);
+            }
+            else
+            {
+                MessageBox.Show("Error: Anime service is unavailable.");
+            }
         }
 
         private void btn_EditAnime_Click(object sender, EventArgs e)
@@ -49,7 +45,7 @@ namespace Kiroku_Desktop.UserControls
             if (listBox_Anime.SelectedItem != null)
             {
                 string selectedAnimeTitle = listBox_Anime.SelectedItem.ToString();
-                var selectedAnime = _allAnime.FirstOrDefault(a => a.Title == selectedAnimeTitle);
+                var selectedAnime = _filteredAnime.FirstOrDefault(a => a.Title == selectedAnimeTitle);
 
                 if (selectedAnime != null)
                 {
@@ -76,74 +72,12 @@ namespace Kiroku_Desktop.UserControls
             }
         }
 
-        private void LoadAnimeList()
-        {
-            var animeService = (AnimeService)_serviceProvider.GetService(typeof(AnimeService));
-
-            if (animeService != null)
-            {
-                _allAnime = animeService.GetAllAnime();
-                listBox_Anime.Items.Clear();
-
-                foreach (var anime in _allAnime)
-                {
-                    listBox_Anime.Items.Add(anime.Title);
-                }
-            }
-            else
-            {
-                MessageBox.Show("Error: Unable to load anime list. Anime service is unavailable.");
-            }
-        }
-
-        private void btn_SelectAnime_Click(object sender, EventArgs e)
-        {
-            if (listBox_Anime.SelectedItem != null)
-            {
-                string selectedAnimeTitle = listBox_Anime.SelectedItem.ToString();
-                MessageBox.Show($"Selected Anime: {selectedAnimeTitle}");
-            }
-            else
-            {
-                MessageBox.Show("Please select an anime from the list.");
-            }
-        }
-
-        private void listBox_Anime_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (listBox_Anime.SelectedItem != null)
-            {
-                string selectedAnimeTitle = listBox_Anime.SelectedItem.ToString();
-
-                var selectedAnime = _allAnime.FirstOrDefault(a => a.Title == selectedAnimeTitle);
-
-                if (selectedAnime != null)
-                {
-                    richTextBox_Anime.Text = $"Title: {selectedAnime.Title}\n" +
-                                             $"Genre: {selectedAnime.Demographic}\n" +
-                                             $"Episodes: {selectedAnime.Episodes}\n" +
-                                             $"Status: {selectedAnime.Status}\n" +
-                                             $"Description: {selectedAnime.Description}\n";
-                }
-                else
-                {
-                    richTextBox_Anime.Text = "Error: Could not retrieve anime details.";
-                }
-            }
-        }
-
-
-        private void richTextBox_Anime_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
         private void btn_ArchiveAnime_Click(object sender, EventArgs e)
         {
             if (listBox_Anime.SelectedItem != null)
             {
                 string selectedAnimeTitle = listBox_Anime.SelectedItem.ToString();
-                var selectedAnime = _allAnime.FirstOrDefault(a => a.Title == selectedAnimeTitle);
+                var selectedAnime = _filteredAnime.FirstOrDefault(a => a.Title == selectedAnimeTitle);
 
                 if (selectedAnime != null)
                 {
@@ -153,7 +87,7 @@ namespace Kiroku_Desktop.UserControls
                     {
                         animeService.ArchiveAnime(selectedAnime.ID);
                         MessageBox.Show($"{selectedAnime.Title} has been archived.");
-                        LoadAnimeList();
+                        LoadAnimeList(textBox_Anime.Text); // Refresh the list after archiving
                     }
                     else
                     {
@@ -171,5 +105,72 @@ namespace Kiroku_Desktop.UserControls
             }
         }
 
+        private void LoadAnimeList(string searchTerm)
+        {
+            var animeService = (AnimeService)_serviceProvider.GetService(typeof(AnimeService));
+
+            if (animeService != null)
+            {
+                _filteredAnime = animeService.SearchAnimes(searchTerm);
+
+                listBox_Anime.Items.Clear();
+
+                foreach (var anime in _filteredAnime)
+                {
+                    listBox_Anime.Items.Add(anime.Title);
+                }
+
+                if (_filteredAnime.Count == 0)
+                {
+                    richTextBox_Anime.Text = "No animes found matching your search.";
+                }
+                else
+                {
+                    richTextBox_Anime.Clear();
+                }
+            }
+            else
+            {
+                MessageBox.Show("Error: Unable to search anime. Anime service is unavailable.");
+            }
+        }
+
+        private void listBox_Anime_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listBox_Anime.SelectedItem != null)
+            {
+                string selectedAnimeTitle = listBox_Anime.SelectedItem.ToString();
+
+                var selectedAnime = _filteredAnime.FirstOrDefault(a => a.Title == selectedAnimeTitle);
+
+                if (selectedAnime != null)
+                {
+                    richTextBox_Anime.Text = $"Title: {selectedAnime.Title}\n" +
+                                             $"Genre: {selectedAnime.Demographic}\n" +
+                                             $"Episodes: {selectedAnime.Episodes}\n" +
+                                             $"Status: {selectedAnime.Status}\n" +
+                                             $"Description: {selectedAnime.Description}\n";
+                }
+                else
+                {
+                    richTextBox_Anime.Text = "Error: Could not retrieve anime details.";
+                }
+            }
+        }
+
+        private void textBox_Anime_TextChanged(object sender, EventArgs e)
+        {
+            string searchTerm = textBox_Anime.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                LoadAnimeList(searchTerm);
+            }
+            else
+            {
+                MessageBox.Show("Please enter a search term.");
+                listBox_Anime.Items.Clear();
+                richTextBox_Anime.Clear();
+            }
+        }
     }
 }

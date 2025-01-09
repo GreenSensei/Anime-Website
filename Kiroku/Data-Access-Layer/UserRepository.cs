@@ -68,7 +68,6 @@ namespace Data_Access_Layer
             {
                 conn.Open();
 
-                // Check if the username already exists
                 string checkQuery = "SELECT COUNT(*) FROM Users WHERE Username = @Username";
                 using (SqlCommand checkCmd = new SqlCommand(checkQuery, conn))
                 {
@@ -76,12 +75,10 @@ namespace Data_Access_Layer
                     int count = (int)checkCmd.ExecuteScalar();
                     if (count > 0)
                     {
-                        // Username already exists
                         return false;
                     }
                 }
 
-                // Proceed with user creation if username is unique
                 string query = "INSERT INTO Users (Name, Email, Username, Password, IsArchived) VALUES (@Name, @Email, @Username, @Password, @IsArchived)";
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {

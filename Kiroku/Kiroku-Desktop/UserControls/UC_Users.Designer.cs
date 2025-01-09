@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             panelContainer = new Panel();
-            textBox_Anime = new TextBox();
+            textBox_User = new TextBox();
             label8 = new Label();
             label7 = new Label();
             label6 = new Label();
@@ -48,7 +48,7 @@
             // 
             // panelContainer
             // 
-            panelContainer.Controls.Add(textBox_Anime);
+            panelContainer.Controls.Add(textBox_User);
             panelContainer.Controls.Add(label8);
             panelContainer.Controls.Add(label7);
             panelContainer.Controls.Add(label6);
@@ -64,13 +64,13 @@
             panelContainer.Size = new Size(845, 423);
             panelContainer.TabIndex = 8;
             // 
-            // textBox_Anime
+            // textBox_User
             // 
-            textBox_Anime.Location = new Point(26, 35);
-            textBox_Anime.Name = "textBox_Anime";
-            textBox_Anime.Size = new Size(202, 23);
-            textBox_Anime.TabIndex = 10;
-            textBox_Anime.TextChanged += textBox_Anime_TextChanged;
+            textBox_User.Location = new Point(26, 35);
+            textBox_User.Name = "textBox_User";
+            textBox_User.Size = new Size(202, 23);
+            textBox_User.TabIndex = 10;
+            textBox_User.TextChanged += textBox_User_TextChanged;
             // 
             // label8
             // 
@@ -224,6 +224,6 @@
         private Label label7;
         private Label label6;
         private Label label5;
-        private TextBox textBox_Anime;
+        private TextBox textBox_User;
     }
 }

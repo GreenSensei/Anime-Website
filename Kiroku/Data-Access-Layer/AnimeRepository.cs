@@ -27,10 +27,10 @@ namespace Data_Access_Layer
                 connection.Open();
 
                 string query = @"
-            SELECT TOP 10 ID, Title, Description, Episodes, Status, Aired, Demographic, Image
-            FROM dbo.Animes
-            WHERE Archived = 0
-            ORDER BY ID ASC";
+                    SELECT TOP 10 ID, Title, Description, Episodes, Status, Aired, Demographic, Image
+                    FROM dbo.Animes
+                    WHERE Archived = 0
+                    ORDER BY ID ASC";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
@@ -67,7 +67,6 @@ namespace Data_Access_Layer
             {
                 connection.Open();
 
-                // Get total count first
                 var countQuery = "SELECT COUNT(*) FROM dbo.Animes WHERE Title LIKE @searchTerm AND Archived = 0";
                 using (var countCommand = new SqlCommand(countQuery, connection))
                 {
@@ -75,13 +74,12 @@ namespace Data_Access_Layer
                     totalCount = Convert.ToInt32(countCommand.ExecuteScalar());
                 }
 
-                // Then get paginated results
                 var query = @"
-            SELECT * FROM dbo.Animes 
-            WHERE Title LIKE @searchTerm AND Archived = 0
-            ORDER BY ID
-            OFFSET @Offset ROWS 
-            FETCH NEXT @PageSize ROWS ONLY";
+                    SELECT * FROM dbo.Animes 
+                    WHERE Title LIKE @searchTerm AND Archived = 0
+                    ORDER BY ID
+                    OFFSET @Offset ROWS 
+                    FETCH NEXT @PageSize ROWS ONLY";
 
                 using (var command = new SqlCommand(query, connection))
                 {
@@ -260,5 +258,47 @@ namespace Data_Access_Layer
             }
         }
 
+        public List<Anime> SearchAnimes(string searchTerm)
+        {
+            var animes = new List<Anime>();
+
+            string query = @"
+                SELECT * FROM dbo.Animes
+                WHERE Title LIKE @searchTerm OR
+                Description LIKE @searchTerm OR
+                Demographic LIKE @searchTerm
+                AND Archived = 0";
+
+            using (SqlConnection connection = new SqlConnection(_connectionString))
+            {
+                connection.Open();
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@searchTerm", $"%{searchTerm}%");
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            var anime = new Anime(
+                                id: reader.GetInt32(0),            // ID
+                                title: reader.GetString(1),        // Title
+                                description: reader.GetString(2),  // Description
+                                episodes: reader.GetInt32(3),      // Episodes
+                                status: reader.GetString(4),       // Status
+                                aired: reader.GetString(5),        // Aired
+                                demographic: reader.GetString(6),  // Demographic
+                                image: reader.GetString(7)         // Image
+                            );
+
+                            animes.Add(anime);
+                        }
+                    }
+                }
+            }
+
+            return animes;
+        }
     }
 }

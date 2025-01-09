@@ -5,6 +5,7 @@ using Logic_Layer_Service;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
 
 namespace Kiroku.Pages
@@ -58,12 +59,15 @@ namespace Kiroku.Pages
         {
             if (User.Identity.IsAuthenticated)
             {
-                int userId = GetUserIdFromClaims(User);
-                var user = new User(userId);
-                var anime = new Anime(animeId);
-                var comment = new Comment(0, user, anime, content, DateTime.Now, false);
+                if(!content.IsNullOrEmpty())
+                {
+                    int userId = GetUserIdFromClaims(User);
+                    var user = new User(userId);
+                    var anime = new Anime(animeId);
+                    var comment = new Comment(0, user, anime, content, DateTime.Now, false);
 
-                _commentService.AddComment(comment);
+                    _commentService.AddComment(comment);
+                }
             }
 
             return RedirectToPage(new { id = animeId });
