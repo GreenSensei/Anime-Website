@@ -41,7 +41,6 @@
             listBox_User = new ListBox();
             panel1 = new Panel();
             btn_ArchiveUser = new Button();
-            btn_EditUser = new Button();
             panelContainer.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -161,7 +160,6 @@
             // panel1
             // 
             panel1.Controls.Add(btn_ArchiveUser);
-            panel1.Controls.Add(btn_EditUser);
             panel1.Dock = DockStyle.Right;
             panel1.Location = new Point(636, 0);
             panel1.Name = "panel1";
@@ -182,19 +180,6 @@
             btn_ArchiveUser.UseVisualStyleBackColor = false;
             btn_ArchiveUser.Click += btn_ArchiveUser_Click;
             // 
-            // btn_EditUser
-            // 
-            btn_EditUser.BackColor = Color.LightCyan;
-            btn_EditUser.Cursor = Cursors.Hand;
-            btn_EditUser.FlatStyle = FlatStyle.Flat;
-            btn_EditUser.Font = new Font("Microsoft Sans Serif", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_EditUser.Location = new Point(31, 85);
-            btn_EditUser.Name = "btn_EditUser";
-            btn_EditUser.Size = new Size(161, 37);
-            btn_EditUser.TabIndex = 4;
-            btn_EditUser.Text = "Edit User";
-            btn_EditUser.UseVisualStyleBackColor = false;
-            // 
             // UC_Users
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -214,7 +199,6 @@
         private Panel panelContainer;
         private Panel panel1;
         private Button btn_ArchiveUser;
-        private Button btn_EditUser;
         private ListBox listBox_User;
         private Label label2;
         private Label label1;

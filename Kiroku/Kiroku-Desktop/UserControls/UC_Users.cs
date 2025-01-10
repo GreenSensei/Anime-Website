@@ -35,7 +35,7 @@ namespace Kiroku_Desktop.UserControls
 
                 if (!string.IsNullOrWhiteSpace(searchTerm))
                 {
-                    _users = userService.SearchUsers(searchTerm); // Load filtered users
+                    _users = userService.SearchUsers(searchTerm);
 
                     foreach (var user in _users)
                     {
