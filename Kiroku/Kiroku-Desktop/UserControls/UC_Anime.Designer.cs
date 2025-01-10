@@ -33,6 +33,7 @@
             btn_ArchiveAnime = new Button();
             panel1 = new Panel();
             panelContainer = new Panel();
+            textBox_Anime = new TextBox();
             richTextBox_Anime = new RichTextBox();
             listBox_Anime = new ListBox();
             panel1.SuspendLayout();
@@ -59,7 +60,7 @@
             btn_EditAnime.Cursor = Cursors.Hand;
             btn_EditAnime.FlatStyle = FlatStyle.Flat;
             btn_EditAnime.Font = new Font("Microsoft Sans Serif", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_EditAnime.Location = new Point(31, 85);
+            btn_EditAnime.Location = new Point(31, 84);
             btn_EditAnime.Name = "btn_EditAnime";
             btn_EditAnime.Size = new Size(161, 37);
             btn_EditAnime.TabIndex = 4;
@@ -73,7 +74,7 @@
             btn_ArchiveAnime.Cursor = Cursors.Hand;
             btn_ArchiveAnime.FlatStyle = FlatStyle.Flat;
             btn_ArchiveAnime.Font = new Font("Microsoft Sans Serif", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_ArchiveAnime.Location = new Point(56, 363);
+            btn_ArchiveAnime.Location = new Point(31, 137);
             btn_ArchiveAnime.Name = "btn_ArchiveAnime";
             btn_ArchiveAnime.Size = new Size(161, 37);
             btn_ArchiveAnime.TabIndex = 5;
@@ -84,6 +85,7 @@
             // panel1
             // 
             panel1.Controls.Add(btn_AddAnime);
+            panel1.Controls.Add(btn_ArchiveAnime);
             panel1.Controls.Add(btn_EditAnime);
             panel1.Dock = DockStyle.Right;
             panel1.Location = new Point(636, 0);
@@ -93,8 +95,8 @@
             // 
             // panelContainer
             // 
+            panelContainer.Controls.Add(textBox_Anime);
             panelContainer.Controls.Add(richTextBox_Anime);
-            panelContainer.Controls.Add(btn_ArchiveAnime);
             panelContainer.Controls.Add(listBox_Anime);
             panelContainer.Dock = DockStyle.Fill;
             panelContainer.Location = new Point(0, 0);
@@ -102,22 +104,29 @@
             panelContainer.Size = new Size(636, 423);
             panelContainer.TabIndex = 7;
             // 
+            // textBox_Anime
+            // 
+            textBox_Anime.Location = new Point(26, 35);
+            textBox_Anime.Name = "textBox_Anime";
+            textBox_Anime.Size = new Size(202, 23);
+            textBox_Anime.TabIndex = 11;
+            textBox_Anime.TextChanged += textBox_Anime_TextChanged;
+            // 
             // richTextBox_Anime
             // 
-            richTextBox_Anime.Location = new Point(309, 30);
+            richTextBox_Anime.Location = new Point(313, 35);
             richTextBox_Anime.Name = "richTextBox_Anime";
-            richTextBox_Anime.Size = new Size(253, 317);
+            richTextBox_Anime.Size = new Size(256, 344);
             richTextBox_Anime.TabIndex = 7;
             richTextBox_Anime.Text = "";
-            richTextBox_Anime.TextChanged += richTextBox_Anime_TextChanged;
             // 
             // listBox_Anime
             // 
             listBox_Anime.FormattingEnabled = true;
             listBox_Anime.ItemHeight = 15;
-            listBox_Anime.Location = new Point(26, 28);
+            listBox_Anime.Location = new Point(26, 75);
             listBox_Anime.Name = "listBox_Anime";
-            listBox_Anime.Size = new Size(225, 319);
+            listBox_Anime.Size = new Size(202, 304);
             listBox_Anime.TabIndex = 0;
             listBox_Anime.SelectedIndexChanged += listBox_Anime_SelectedIndexChanged;
             // 
@@ -131,6 +140,7 @@
             Size = new Size(845, 423);
             panel1.ResumeLayout(false);
             panelContainer.ResumeLayout(false);
+            panelContainer.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -143,5 +153,6 @@
         private Panel panelContainer;
         private ListBox listBox_Anime;
         private RichTextBox richTextBox_Anime;
+        private TextBox textBox_Anime;
     }
 }

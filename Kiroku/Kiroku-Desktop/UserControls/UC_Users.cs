@@ -146,16 +146,9 @@ namespace Kiroku_Desktop.UserControls
             }
         }
 
-        private void btn_Search_Click(object sender, EventArgs e)
+        private void textBox_User_TextChanged(object sender, EventArgs e)
         {
-            string searchTerm = textBox_Anime.Text.Trim(); // Retrieve the search term from the input box
-            LoadUsers(searchTerm); // Reload the user list based on the search term
-        }
-
-        private void textBox_Anime_TextChanged(object sender, EventArgs e)
-        {
-            // Optional: Perform live search as the user types
-            string searchTerm = textBox_Anime.Text.Trim();
+            string searchTerm = textBox_User.Text.Trim();
             LoadUsers(searchTerm);
         }
     }

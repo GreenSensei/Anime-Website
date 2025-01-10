@@ -28,13 +28,25 @@ namespace TestProject
         }
 
         [TestMethod]
-        [DataRow("Naruto")]
-        [DataRow("One Piece")]
-        public async Task SearchAnimesAsync_ValidTerm_ShouldReturnMatchingAnimes(string searchTerm)
+        [DataRow("Naruto", 1, 5)]
+        [DataRow("One Piece", 1, 5)]
+        public void SearchAnimes_ValidTerm_ShouldReturnMatchingAnimes(string searchTerm, int pageNumber, int pageSize)
         {
-            var result = await animeRepository.SearchAnimesAsync(searchTerm);
+            var fakeRepository = new FakeAnimeRepository();
 
-            Assert.IsTrue(result.Any(anime => anime.Title.Contains(searchTerm, StringComparison.OrdinalIgnoreCase)));
+            var (result, totalCount) = fakeRepository.SearchAnimes(searchTerm, pageNumber, pageSize);
+
+            Assert.IsNotNull(result, "The result list should not be null.");
+            Assert.IsTrue(totalCount > 0, "Total count should be greater than zero.");
+            Assert.IsTrue(result.Count > 0, "The result list should contain at least one matching anime.");
+            foreach (var anime in result)
+            {
+                Assert.IsTrue(
+                    anime.Title.IndexOf(searchTerm, StringComparison.OrdinalIgnoreCase) >= 0,
+                    $"Anime '{anime.Title}' should match the search term '{searchTerm}'."
+                );
+            }
+            Assert.IsTrue(result.Count <= pageSize, "The result count should not exceed the specified page size.");
         }
 
         [TestMethod]

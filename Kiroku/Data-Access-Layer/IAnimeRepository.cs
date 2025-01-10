@@ -16,5 +16,6 @@ namespace Data_Access_Layer
         List<Anime> GetAllAnime();
         void ArchiveAnime(int id);
         void UpdateAnime(Anime anime);
+        List<Anime> SearchAnimes(string searchTerm);
     }
 }

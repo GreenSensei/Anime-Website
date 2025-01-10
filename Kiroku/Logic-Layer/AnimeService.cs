@@ -51,5 +51,9 @@ namespace Logic_Layer_Service
             _animeRepository.UpdateAnime(anime);
         }
 
+        public List<Anime> SearchAnimes(string searchTerm)
+        {
+            return _animeRepository.SearchAnimes(searchTerm);
+        }
     }
 }
