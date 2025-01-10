@@ -83,10 +83,6 @@ namespace Kiroku.Pages
                     var rating = new Rating(new User(userIdInt), new Anime(animeId), rate, DateTime.Now);
                     _ratingService.AddOrUpdateRating(rating);
                 }
-                else
-                {
-                    //idk yet maybe error
-                }
             }
 
             return RedirectToPage(new { id = animeId });

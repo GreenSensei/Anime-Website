@@ -39,14 +39,14 @@ namespace Data_Access_Layer
                         while (reader.Read())
                         {
                             var anime = new Anime(
-                                id: reader.GetInt32(0),            // ID
-                                title: reader.GetString(1),        // Title
-                                description: reader.GetString(2),  // Description
-                                episodes: reader.GetInt32(3),      // Episodes
-                                status: reader.GetString(4),       // Status
-                                aired: reader.GetString(5),        // Aired
-                                demographic: reader.GetString(6),  // Demographic
-                                image: reader.GetString(7)         // Image
+                                id: reader.GetInt32(0),      
+                                title: reader.GetString(1),  
+                                description: reader.GetString(2), 
+                                episodes: reader.GetInt32(3),      
+                                status: reader.GetString(4),       
+                                aired: reader.GetString(5),        
+                                demographic: reader.GetString(6), 
+                                image: reader.GetString(7)         
                             );
 
                             animeList.Add(anime);
@@ -155,14 +155,14 @@ namespace Data_Access_Layer
                         if (reader.Read())
                         {
                             anime = new Anime(
-                                id: reader.GetInt32(0),            // ID
-                                title: reader.GetString(1),        // Title
-                                description: reader.GetString(2),  // Description
-                                episodes: reader.GetInt32(3),      // Episodes
-                                status: reader.GetString(4),       // Status
-                                aired: reader.GetString(5),        // Aired
-                                demographic: reader.GetString(6),  // Demographic
-                                image: reader.GetString(7)         // Image
+                                id: reader.GetInt32(0),         
+                                title: reader.GetString(1),       
+                                description: reader.GetString(2), 
+                                episodes: reader.GetInt32(3),    
+                                status: reader.GetString(4),      
+                                aired: reader.GetString(5), 
+                                demographic: reader.GetString(6),  
+                                image: reader.GetString(7)         
                             );
                         }
                     }
@@ -193,14 +193,14 @@ namespace Data_Access_Layer
                         while (reader.Read())
                         {
                             var anime = new Anime(
-                                id: reader.GetInt32(0),            // ID
-                                title: reader.GetString(1),        // Title
-                                description: reader.GetString(2),  // Description
-                                episodes: reader.GetInt32(3),      // Episodes
-                                status: reader.GetString(4),       // Status
-                                aired: reader.GetString(5),        // Aired
-                                demographic: reader.GetString(6),  // Demographic
-                                image: reader.GetString(7)         // Image
+                                id: reader.GetInt32(0),           
+                                title: reader.GetString(1),        
+                                description: reader.GetString(2),
+                                episodes: reader.GetInt32(3),    
+                                status: reader.GetString(4),     
+                                aired: reader.GetString(5),      
+                                demographic: reader.GetString(6), 
+                                image: reader.GetString(7)       
                             );
 
                             animeList.Add(anime);
@@ -282,14 +282,14 @@ namespace Data_Access_Layer
                         while (reader.Read())
                         {
                             var anime = new Anime(
-                                id: reader.GetInt32(0),            // ID
-                                title: reader.GetString(1),        // Title
-                                description: reader.GetString(2),  // Description
-                                episodes: reader.GetInt32(3),      // Episodes
-                                status: reader.GetString(4),       // Status
-                                aired: reader.GetString(5),        // Aired
-                                demographic: reader.GetString(6),  // Demographic
-                                image: reader.GetString(7)         // Image
+                                id: reader.GetInt32(0),           
+                                title: reader.GetString(1),      
+                                description: reader.GetString(2), 
+                                episodes: reader.GetInt32(3),   
+                                status: reader.GetString(4),    
+                                aired: reader.GetString(5),      
+                                demographic: reader.GetString(6),  
+                                image: reader.GetString(7)        
                             );
 
                             animes.Add(anime);

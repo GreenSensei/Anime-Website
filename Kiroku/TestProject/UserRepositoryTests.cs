@@ -184,7 +184,7 @@ namespace TestProject
 
             // Assert
             var user = _userRepository.GetUserById(userId);
-            Assert.IsNull(user); // User doesn't exist, so nothing should happen.
+            Assert.IsNull(user);
         }
     }
 }

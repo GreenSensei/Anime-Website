@@ -22,10 +22,8 @@ namespace TestProject
 
         public User Login(string username, string password)
         {
-            // Find the user by username
             var user = _users.FirstOrDefault(u => u.Username.Equals(username, StringComparison.OrdinalIgnoreCase));
 
-            // Verify password
             if (user != null && BCrypt.Net.BCrypt.Verify(password, user.Password))
             {
                 return user;
@@ -36,13 +34,11 @@ namespace TestProject
 
         public bool CreateUser(User user)
         {
-            // Check for unique username
             if (_users.Any(u => u.Username.Equals(user.Username, StringComparison.OrdinalIgnoreCase)))
             {
                 return false;
             }
 
-            // Assign a new unique ID and add the user to the list
             int newId = _users.Any() ? _users.Max(u => u.ID) + 1 : 1;
             var newUser = new User(newId, user.Name, user.Email, user.Username, BCrypt.Net.BCrypt.HashPassword(user.Password), false);
             _users.Add(newUser);
@@ -52,18 +48,15 @@ namespace TestProject
 
         public User GetUserById(int id)
         {
-            // Find the user by ID
             return _users.FirstOrDefault(u => u.ID == id);
         }
 
         public void UpdateUser(User user)
         {
-            // Find the user by ID
             var existingUser = _users.FirstOrDefault(u => u.ID == user.ID);
 
             if (existingUser != null)
             {
-                // Update user details
                 existingUser.Name = user.Name;
                 existingUser.Email = user.Email;
                 existingUser.Username = user.Username;

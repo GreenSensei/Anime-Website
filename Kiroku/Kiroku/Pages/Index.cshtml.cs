@@ -30,27 +30,20 @@ namespace Kiroku.Pages
                 if (userIdClaim != null)
                 {
                     int userId = int.Parse(userIdClaim.Value);
-                    // Set the personalized strategy
+
                     _recommendationService.GetStrategy("personalized");
-                    // Get personalized recommendations for the user
                     AnimeRecommendations = _recommendationService.GetRecommendationsForUser(userId) ?? new List<Anime>();
 
-                    // If no personalized recommendations are available, fall back to popularity-based
                     if (!AnimeRecommendations.Any())
                     {
-                        // Switch to popularity-based strategy
                         _recommendationService.GetStrategy("popularity");
-                        // Get top anime based on popularity
                         AnimeRecommendations = _recommendationService.GetRecommendationsForUser(0) ?? new List<Anime>();
                     }
                 }
             }
             else
             {
-                // Set the popularity-based strategy
                 _recommendationService.GetStrategy("popularity");
-
-                // Get top anime based on popularity
                 TopReviewedAnimes = _recommendationService.GetRecommendationsForUser(0) ?? new List<Anime>();
             }
         }

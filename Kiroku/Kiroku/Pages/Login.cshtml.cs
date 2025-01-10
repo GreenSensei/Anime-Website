@@ -48,12 +48,10 @@ namespace Kiroku.Pages
                 HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
                     new ClaimsPrincipal(claimsIdentity), authProperties).Wait();
 
-                // Redirect to homepage after successful login
                 return RedirectToPage("/Index");
             }
             else
             {
-                // Set error message and re-display the login page
                 ErrorMessage = "Invalid username or password.";
                 return Page();
             }
